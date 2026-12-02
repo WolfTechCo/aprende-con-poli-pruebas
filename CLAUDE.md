@@ -31,7 +31,7 @@ Nunca dar por hecho que «lo último» está en `main`.
 - `main` de pruebas = la rama de la entrega que se está probando (`entrega-N`) **más** las cosas solo de pruebas. Las entregas se construyen limpias en su rama `entrega-N` y de ahí pasan a la app final.
 - **Solo de pruebas, NUNCA pasar a la app final:** este bloque del `CLAUDE.md`, `js/pruebas.js` (etiqueta 🧪), `js/pruebas-clave.js` (progreso aparte de la app final), sus líneas en `index.html` y `sw.js`, el prefijo `pruebas-poli-` del `sw.js`, el aviso de ambiente de pruebas al inicio del `README.md`, los íconos de `icons/` (con franja "PRUEBAS"), `manifest.webmanifest` (nombre "Poli (pruebas)") y el `apple-mobile-web-app-title`.
 - Para pasar algo a la app final: rama en `aprende-con-poli` con solo los commits aprobados (`cherry-pick`, sin lo anterior) y Pull Request hacia su `main`. Los dos repositorios comparten historia.
-- Ramas de respaldo: `integrada-2.8.6` (todo lo hecho antes de reordenar), `produccion` (copia de `main` de la app final al sembrar) y las `feature/*`.
+- Respaldos (desde el 02-12-2026 son **etiquetas**, ya no ramas): `respaldo/integrada-2.8.6` (todo lo hecho antes de reordenar), `respaldo/produccion` (copia de `main` de la app final al sembrar), `respaldo/feature-*` y `respaldo/ccr-2ea131ef-01fax2`. Para mirar uno: `git checkout respaldo/<nombre>` (o crear una rama desde la etiqueta). Ramas: solo `main`.
 - El progreso de cada app se guarda aparte (direcciones distintas).
 
 ## Forma de trabajo
