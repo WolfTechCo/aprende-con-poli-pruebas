@@ -20,6 +20,7 @@ const G = {
   poli: `[['Poli',poliSvg('')],...ACCS.map(a=>[a.name,poliSvg(a.id)]),['islita',isleSvg()],['trofeo',TROPHY_ICO()],['estrella',STAR_ICO('#34d399')]]`,
   numeros: `[['centena',V('0 0 100 100',BLO('c'))],['decena',V('0 0 100 100',BLO('d'))],['unidad',V('0 0 100 100',BLO('u'))],['caramelos sueltos',candySvg(23,false)],['caramelos de 10 en 10',candySvg(23,true)],['locomotora',locoSvg()]].filter(x=>x[1])`,
   relojes: `[...['gato','oso','conejo','antena','boton'].map(t=>['digital '+t,MD.clock(7,30,{col:'menta',top:t})]),['AM',MD.clock(8,0,{ap:'AM',col:'amarillo'})],['PM',MD.clock(8,0,{ap:'PM',col:'lila'})],['semana',MD.week({})]]`,
+  vehiculos: `[...['busL','busLN'].map(k=>[k,V('0 0 170 88',MG.KIT.DEFS+MG.veh[k])]),...['autoL','autoLN'].map(k=>[k,V('0 0 170 88',MG.KIT.DEFS+MG.veh[k]('azul'))]),...['autoChico','autoNChico'].map(k=>[k,V('0 0 120 104',MG.KIT.DEFS+VISTAS[k].replaceAll('@b',MG.KIT.PAL.azul[3]).replaceAll('@m',MG.KIT.PAL.azul[1]).replaceAll('@','azul'))])]`,
   gente: `[['niña',(save.g='a',MO.one('nino'))],['niño',(save.g='o',MO.one('nino'))],['metro',MO.one('metro')]]`,
   islas: `Object.values(CH).flatMap(C=>C.figs).map(F=>[F.short||F.name,figSvg(F)])`,
 };
@@ -35,7 +36,7 @@ const SUELTAS = /^(50 estrellas|Mente brillante|sol$|luna$|manos|huincha|Aureola
    mirar, su silueta y a 48 px (¿se reconoce al tiro?). mirar <grupo> muestra el grupo entero. Lo revisado y correcto se anota en BIEN, con su porqué */
 const MIRAR = process.argv[2] === 'mirar', armado = require('./armado'), BIEN = {
   islita: ['se topan'], pina: ['pegada'], compara: ['apenas'], 'el globo terráqueo': ['apenas'], 'la vela': ['pegada', 'apenas'], 'el tambor': ['apenas'], 'Primer paso': ['pegada'], 'Puntería': ['apenas'], trofeo: ['pegada'], saco: ['pegada'], manzana: ['apenas'], cereza: ['apenas'], pizarra: ['pegada'], 'la caja de regalo': ['pegada'], 'el rollo de papel': ['pegada'], // partes que de verdad van encima o en un palito
-  auto: ['se topan'] }; // el parachoques tapa la rueda del otro lado: es la perspectiva
+  auto: ['se topan'], autoChico: ['se topan'] }; // el parachoques tapa la rueda del otro lado: es la perspectiva
 const CATA = process.argv[2] === 'catalogo' ? process.argv[3] : '';
 (async () => { await require('./servidor')(); fs.mkdirSync(OUT, { recursive: true });
   const q = MIRAR ? process.argv[3] || 'todo' : CATA || OJOS ? 'todo' : process.argv[2] || 'todo', cat = {}, mira = [], b = await chromium.launch();

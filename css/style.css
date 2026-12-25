@@ -2293,3 +2293,39 @@ button.cartel:active{transform:scale(.97);background:#ffffffd9}@media (hover:hov
 @media (max-height:480px){.cartel,#bar.con-flecha #btnBack{height:44px}#bar.con-cartel{padding-top:4px;padding-bottom:1px}.cartel .ci{width:38px;height:38px}.cartel b,.cartel.largo b{font-size:18px}}
 /* ---------- medallas dibujadas (25-12): del mismo tamaño que tenían los emojis ---------- */
 .medal2 span svg{width:1.32em;height:1.32em;display:block;margin:0 auto}.medmini i svg{width:1.05em;height:1.05em;display:block}
+
+/* ---------- mapa de islas y fondos con cosas del capítulo (dueño, 25-12); los dibujos están en js/mapa.js ---------- */
+#bg .extra{position:absolute;inset:0}
+#app[data-fondo=mapa] #bg>:not(.extra){display:none}
+#bg .ola{position:absolute;width:38px;opacity:.4}
+/* al leer: las nubes y los puntos de siempre, más suaves y sin el sol detrás del título */
+#app[data-fondo=juego] #bg .sun{display:none}#app[data-fondo=juego] #bg .cloud{opacity:.55}#app[data-fondo=juego] #bg .poly{opacity:.16}
+#bg .loma{position:absolute;left:0;bottom:60px;width:100%;height:clamp(52px,9vh,96px)}
+#bg .cosa{position:absolute;bottom:calc(60px + clamp(52px,9vh,96px)*.6);width:clamp(58px,8vw,104px);height:auto;overflow:visible}#bg .cosa.izq{left:1%}#bg .cosa.der{right:1%}
+/* en las lecciones «Siguiente» va abajo a la derecha: las dos cosas se van a la izquierda. En tablet y PC, al lado de Poli y no detrás */
+#app{--px:1vw}@media (min-width:640px) and (min-height:500px){#app{--px:calc(clamp(84px,10vw,112px) + 30px)}}#bg .cosa.izq{left:var(--px)}#app[data-vista=lesson] #bg .cosa.der{right:auto;left:calc(var(--px) + clamp(58px,8vw,104px)*.95)}
+@media (min-width:640px) and (min-height:500px) and (orientation:portrait){#app{--px:1vw}#bg .cosa{margin-bottom:16px}}
+#app[data-vista=hunt] #bg .cosa,#app[data-vista=island] #bg .cosa.izq{visibility:hidden}
+@media (max-width:640px){#app:is([data-vista=island],[data-vista=challenge]) #bg .cosa{visibility:hidden}} /* no «display:none»: ahí viven los colores Gel (kg-…) y otros dibujos los perderían */
+.aspas{animation:spin 14s linear infinite}
+.map{margin-inline:clamp(0px,3.4vw,60px) clamp(0px,5.4vw,76px)}
+@media (min-width:640px) and (min-height:900px) and (orientation:portrait){.map{margin-inline:5vw 7.6vw}.map:not(.dense) .node .bub{width:11.4vw}.map:not(.dense) .node .ribbon{font-size:18px}}.mapwrap.vert .map{margin-inline:0}
+.map svg.path path.falta{stroke-width:9;stroke-dasharray:1 19;opacity:.9}.map svg.path path.hecho2{stroke:#e09a00;stroke-width:16;stroke-dasharray:none;opacity:1}.map svg.path path.hecho{stroke:#ffd86b;stroke-width:10;stroke-dasharray:none;opacity:1}
+.node .bub,.node.locked .bub{background:none;box-shadow:none;border-radius:0}.node.current .bub{animation:none}
+.node .bub .isv,.node.locked .bub>.isv:first-child{opacity:1;filter:none}
+.node .bub .isv{position:absolute;left:50%;top:-23%;width:212%;height:auto;transform:translateX(-50%);z-index:-1;overflow:visible;pointer-events:none}
+.node .nic{position:absolute;left:9%;top:1%;width:82%;height:82%;display:grid;place-items:end center}
+.node .bub .nic svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
+.node.current .nic{animation:bounce 1.4s ease-in-out infinite}.node.current .isv{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #fff8c9)}
+.node.current{scale:1.12;z-index:4}.node.current::after{top:-32px;z-index:5}
+.node .ribbon{position:relative;margin-top:-6px}.node .nst{background:#ffffffd9;border-radius:99px;padding:1px 9px;height:auto;margin-top:1px}
+.node.locked .bub .lock{width:56%;height:56%;left:22%;right:auto;top:12%;bottom:auto;padding:16%;background:#8d99b8;box-shadow:0 4px 0 #6c7aa5,0 0 0 4px #eef0fb}.node.locked .bub .lock *{stroke:#fff}.node.locked .bub .lock rect{fill:#fff}
+/* el final: pedestal, trofeo grande y rayos que giran */
+.node.final .bub .isv{width:236%;top:-34%}.node.final .nic{top:-21%}.node.final .rayos{transform-origin:100px 8px;animation:spin 40s linear infinite}
+.node.final.locked .bub .nic svg{filter:grayscale(1) brightness(1.15);opacity:.75}.node.final.locked .bub .lock{width:36%;height:36%;left:64%;top:30%;padding:9px}
+.node.final .ribbon{background:var(--gold);color:#5a3a00;box-shadow:0 4px 0 var(--gold-d)}.node.final.current::after{top:-58px}
+/* título de la isla en una placa */
+.hub .hero h2{color:var(--violet-d);text-shadow:none;background:#fff;border-radius:28px;padding:.12em .62em;box-shadow:0 5px 0 #c7c9f0;text-wrap:balance}
+/* títulos blancos con su borde morado por todos lados: se leen igual aunque pase una nube por detrás (dueño, 25-12) */
+#title,.col h2,.q,.res .big-name{--b:var(--violet-d);text-shadow:0 0 1px var(--b),-1.5px -1.5px 0 var(--b),1.5px -1.5px 0 var(--b),-1.5px 1.5px 0 var(--b),1.5px 1.5px 0 var(--b),0 -2px 0 var(--b),-2px 0 0 var(--b),2px 0 0 var(--b),0 4px 0 var(--b),0 8px 14px rgba(43,45,110,.25)}
+.node.final.current .isv{filter:none} /* con los rayos girando, el resplandor obligaría a repintar todo en cada cuadro */

@@ -745,9 +745,9 @@ function award(kind, id) {
 
 function titleFor() {
   const F = FIG[cur.id];
+  if (cur.name === 'island') return CH[F.ch || (F.kind === '3d' ? 2 : 1)].nm; // el nombre de la isla va al medio, en su placa (dueño, 25-12)
   if (F && F.kind === 'num') return cur.name === 'lesson' ? `Aprende: ${F.short}` : cur.name === 'game' ? F.acts.find(a => a.k === cur.k).t : F.title;
   switch (cur.name) {
-    case 'island': return `Isla ${del(F)}`;
     case 'lesson': return { intro: '¿Qué es un polígono?', intro3d: '¿2D o 3D?', intro123: '¿Cómo contamos?', intro4: '¿Qué es un patrón?', intro5: '¿Qué es multiplicar?', intro6: '¿Qué es medir?' }[cur.id] || `Aprende: ${F.name}`;
     case 'build': return `Construye ${F.art} ${F.name}`;
     case 'paint': return 'Pinta sus caras';
@@ -790,6 +790,7 @@ function render() {
   $('#app').classList.toggle('is-adult', cur.name === 'adultos' || cur.name === 'news');
   $('#app').classList.toggle('stage', ['lesson', 'game', 'challenge'].includes(cur.name) && STAGE_CH.includes(+curChapter()));
   $('#app').dataset.ch = curChapter() || ''; // para ajustes de un solo capítulo en css (por ejemplo, Patrones: data-ch="4")
+  ponFondo(); // js/mapa.js
   $('#title').textContent = titleFor();
   ponCartel();
   setAction(null);
@@ -983,23 +984,22 @@ function viewMap() {
   knowIsles(); knowOpen();
   const ns = nodeState(ch, vert);
   if (!demoMode && Array.isArray(save.open)) { const add = ns.filter(n => !n.locked && !n.isChal && !save.open.includes(n.id)).map(n => n.id); if (add.length) { save.open.push(...add); persist(); } }
-  let d = `M ${ns[0].x} ${ns[0].y}`;
-  for (let i = 1; i < ns.length; i++) { const a = ns[i - 1], b = ns[i], mx = (a.x + b.x) / 2; d += ` C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`; }
-  const nodeHtml = ns.map(n => {
-    let c, dk, icon, label, stars;
-    if (isIntro(n.id)) { c = '#34d399'; dk = '#1b9f72'; icon = `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#fff"/></svg>`; label = CH[ch].introLabel; stars = starsRow(prog(n.id).lesson ? 1 : 0, 1); }
-    else if (n.free) { c = '#9b6bff'; dk = '#7447e0'; icon = `<svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`; label = 'Taller libre'; stars = '<small class="nfree">¡Dibuja!</small>'; }
-    else if (n.isChal) { c = '#ffc233'; dk = '#e09a00'; icon = `<svg viewBox="0 0 24 24"><path d="${trophyPath}" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`; label = 'Gran Desafío'; stars = starsRow(save[n.id] || 0); }
-    else { const F = FIG[n.id]; c = F.c; dk = F.d; icon = figSvg(F, true); label = F.short || cap(F.name); stars = starsRow(figStars(F.id)); }
-    return `<button class="node ${n.locked ? 'locked' : ''} ${n.current ? 'current' : ''} ${n.isNew ? 'isnew' : ''}" data-id="${n.id}" style="left:${n.x}%;top:${n.y}%;--c:${c};--d:${dk}">
-      <span class="bub">${icon}${n.locked ? lockSvg : ''}${n.isNew ? '<i class="nnew">¡Nuevo!</i>' : ''}</span><span class="ribbon">${label}</span><span class="nst">${stars}</span></button>`;
+  const act = ns.findIndex(n => n.current);
+  const nodeHtml = ns.map((n, i) => {
+    let label, stars;
+    if (isIntro(n.id)) { label = CH[ch].introLabel; stars = starsRow(prog(n.id).lesson ? 1 : 0, 1); }
+    else if (n.free) { label = 'Taller libre'; stars = '<small class="nfree">¡Dibuja!</small>'; }
+    else if (n.isChal) { label = 'Gran Desafío'; stars = starsRow(save[n.id] || 0); }
+    else { const F = FIG[n.id]; label = F.short || cap(F.name); stars = starsRow(figStars(F.id)); }
+    return `<button class="node ${n.locked ? 'locked' : ''} ${n.current ? 'current' : ''} ${n.isNew ? 'isnew' : ''} ${n.isChal ? 'final' : ''}" data-id="${n.id}" style="left:${n.x}%;top:${n.y}%">
+      <span class="bub">${islaSvg({ cerrada: n.locked, final: n.isChal, lista: !n.free && (act < 0 || i < act) })}<span class="nic">${n.locked && !n.isChal ? '' : icoIsla(n, ch)}</span>${n.locked ? lockSvg : ''}${n.isNew ? '<i class="nnew">¡Nuevo!</i>' : ''}</span><span class="ribbon">${label}</span><span class="nst">${stars}</span></button>`;
   }).join('');
   const el = frame(`<div class="mapwrap ${vert ? 'vert' : ''}">
       <div class="maptop">
         <div class="chapters">${Object.keys(CH).map(Number).map(k => `<button class="chap ${k === ch ? 'on' : ''} ${chapNew(k) ? 'isnew' : ''}" data-ch="${k}" aria-label="${chapName(k)}" style="--i:${k}">${chapInner(k)}</button>`).join('')}</div>
       </div>
       <div class="mapscroll"><div class="map ${!vert && ns.length > 8 ? 'dense' : ''}" ${vert ? `style="height:${ns.length * 132}px"` : ''}>
-        <svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}"/></svg>${nodeHtml}</div></div></div>`, 'fill');
+        ${caminoMapa(ns)}${nodeHtml}</div></div></div>`, 'fill');
   if (vert) $('.node.current', el)?.scrollIntoView({ block: 'center' });
   fitChapRow($('.chapters', el));
   $$('.chap', el).forEach(b => b.onclick = () => { save.ch = +b.dataset.ch; persist(); chapPicked = +b.dataset.ch; go('map'); });

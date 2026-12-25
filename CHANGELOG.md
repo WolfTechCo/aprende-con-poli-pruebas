@@ -6,6 +6,12 @@ Lo que ven los apoderados dentro de la app está en `js/novedades.js` (*Novedade
 Formato de versión **X.Y.Z**: X = cambio grande (nueva materia o rediseño) · Y = capítulo o función nueva · Z = ajustes y arreglos.
 La versión de los archivos (`?v=` en `index.html` y `VERSION` en `sw.js`) es un número interno aparte.
 
+## 3.18.0 — 2026-12-25 (archivos v111)
+- **Mapa nuevo:** mar, islas de pasto con palmera y el ícono apoyado encima; camino dorado hasta donde va el niño o la niña y punteado en lo que falta; bandera en lo terminado. El **Gran Desafío** tiene pedestal, banderines y rayos, y se reconoce como el final aunque esté cerrado. Un solo ambiente para todos los capítulos, hasta que se decidan los temas (`TEMAS` en `js/mapa.js`).
+- **Fondo de lecciones y preguntas:** se quedan las nubes y los puntos de siempre, más suaves y sin el sol detrás del título; abajo, una loma con dos cosas del capítulo.
+- **Títulos:** letras blancas con borde morado por todos lados, para leerse con una nube detrás. En la isla, el nombre va en una placa y arriba dice el capítulo.
+- **Auto y bus:** modernos de lado y en vista media, junto a los clásicos (uno u otro en cada visita). Franja más baja y completa, foco que dobla con la carrocería, dos ventanas de verdad, y rubor, luces y boca sin toparse.
+
 ## 3.17.6 — 2026-12-25 (archivos v110)
 - **Botones más fáciles de tocar en celular y tablet** (volver, voz, escuchar otra vez, casita, «+», temas del Repaso y respuestas): vuelve el borde invisible de 44 px de la 3.7.0, que se había perdido en la 3.11.0. El dibujo no cambia.
 - **Herramienta** `botones.js`, dentro de `todo.js`, para que no vuelva a pasar.

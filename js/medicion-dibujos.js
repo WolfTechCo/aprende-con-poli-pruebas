@@ -118,7 +118,7 @@ const MO = (() => {
       + `<rect x="20" y="20" width="32" height="28" rx="4" fill="#cdeeff" stroke="${PX.naranja[3]}" stroke-width="1"/>` + arc('M23 24Q28 22 34 23', 1.4, .9)
       + gl(C(53, 60, 3.6), 'amarillo', 1) + gl(R(41, 58, 13, 4.4, 2.2), 'amarillo', 1) // manilla
       + arc('M12 12V40', 2, .55) + at(36, 85, 2.4, face(0, 1)) },
-    bus: { w: 170, h: 86, real: 1000, dim: 'w', d: () => MG.veh.busL },
+    bus: { w: 170, h: 86, real: 1000, dim: 'w', d: () => MG.MODERNO ? MG.veh.busLN : MG.veh.busL },
     /* cama (dueño, 02-12: eran puras formas encimadas): el marco de madera es UNA pieza (cabecera, baranda, pie y patas) y la
        ropa de cama es otra (colchón, almohada y plumón de un solo contorno, con la almohada pintada adentro) */
     cama: { w: 150, h: 88, real: 200, dim: 'w', d: () => { const marco = 'M4 82V18Q4 8 13 8Q22 8 22 18V54H130V42Q130 36 138 36Q146 36 146 42V82H139V64H29V82Z';
