@@ -4,6 +4,10 @@ Scripts para revisar la app en muchos tamaños de pantalla. No se cargan en la a
 y `require('playwright')` (ya instalado en el ambiente de Claude Code). **El servidor se enciende solo** (`servidor.js`); si en
 el puerto ya hay uno de otra carpeta (por ejemplo, de la app de pruebas), la herramienta se detiene y avisa.
 
+## Empezar por aquí: `todo.js`
+`node todo.js` corre a la vez lo del día a día (≈ 2 min) y dice PASA o NO PASA; `node todo.js completo`, todo para cerrar una entrega; `node todo.js cambio`, solo lo que toca
+según los archivos cambiados. ✅ bien · 👀 mirar · ✋ falla. Una herramienta que se cae cuenta como falla. Lo que no se mide: `docs/revision-a-ojo.md`.
+
 ## Publicar
 `publicar.js` publica en pruebas y `a-produccion.js` arma la app de las familias sin nada de pruebas. Paso a paso en `docs/como-publicar.md`.
 

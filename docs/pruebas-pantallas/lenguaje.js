@@ -10,7 +10,7 @@ const CAP = path.join(__dirname, 'capturas'), DIR = path.join(CAP, 'normas', 'lt
 // espacios antes de «?» que vienen de un dibujo, y estilo
 const NO = new Set(['ES_DATE_WEEKDAY_CURRENTYEAR', 'MIN_ESTACIONES', 'QUE_TILDE2', 'UPPERCASE_SENTENCE_START', 'NUMBER_DAYS_MONTH', 'INCORRECT_SPACES', 'COMMA_MARCADOR_DISCURSIVO']);
 // palabras y frases correctas que el corrector no conoce o entiende mal
-const BIEN = /^(ana|poli|autitos?|cincos?|sietes|treses|doses|seises|ositos?|cabritas|am|pm|tri|cuadri|penta|hexa|hepta|octo|cono|cubitos?|udc|astoreca|cd|du|cu|cdu|kg|cm|(cero ){1,2}cero|los dos igual|igual|macarones|sería|\d?[cdu]|\d[cdu])$/i;
+const BIEN = /^(macarón|ochos|ana|poli|autitos?|cincos?|sietes|treses|doses|seises|ositos?|cabritas|am|pm|tri|cuadri|penta|hexa|hepta|octo|cono|cubitos?|udc|astoreca|cd|du|cu|cdu|kg|cm|(cero ){1,2}cero|los dos igual|igual|macarones|sería|\d?[cdu]|\d[cdu])$/i;
 if (!fs.existsSync(path.join(DIR, 'jars'))) {
   console.log('Bajando LanguageTool (solo la primera vez)…'); fs.mkdirSync(DIR, { recursive: true });
   fs.writeFileSync(path.join(DIR, 'pom.xml'), `<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><groupId>x</groupId><artifactId>x</artifactId><version>1</version><dependencies><dependency><groupId>org.languagetool</groupId><artifactId>language-es</artifactId><version>${VER}</version></dependency></dependencies></project>`);

@@ -43,6 +43,7 @@ Al empezar: leer `poli-referencias/planes/AHORA.md` (se carga sola si ese reposi
 - Las imágenes de terceros nunca entran a los repositorios públicos.
 
 ## Probar y publicar
-- `docs/pruebas-pantallas/LEEME.md` dice qué herramienta usar. Para ir probando, `revisar.js rapido todos`; para cerrar, `completo todos normas`. Orden: tablet, celular, PC. **Además, mirar las láminas:** las herramientas no ven si algo es lindo.
+- **Una sola orden:** `node docs/pruebas-pantallas/todo.js` para ir probando y `todo.js completo` para cerrar una entrega. El detalle de cada herramienta está en su `LEEME.md`.
+- **Antes de mostrar algo, la revisión a ojo** (`docs/revision-a-ojo.md`), porque las herramientas no ven si algo es lindo, natural o se entiende.
 - Cada error que se escape se vuelve regla de una herramienta. Mejorarlas, juntarlas o archivarlas para que la caja siga ordenada.
 - Publicar: `docs/como-publicar.md`. Lo «solo de pruebas» (`js/pruebas*.js`, `ayuda-revision/`, íconos con franja, nombre y prefijo `pruebas-poli-`) lo quita `a-produccion.js`, que se detiene si queda algo.

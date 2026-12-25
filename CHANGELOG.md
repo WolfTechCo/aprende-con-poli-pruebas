@@ -6,6 +6,9 @@ Lo que ven los apoderados dentro de la app está en `js/novedades.js` (*Novedade
 Formato de versión **X.Y.Z**: X = cambio grande (nueva materia o rediseño) · Y = capítulo o función nueva · Z = ajustes y arreglos.
 La versión de los archivos (`?v=` en `index.html` y `VERSION` en `sw.js`) es un número interno aparte.
 
+## 3.17.5 — 2026-12-25 (archivos v109)
+- **Herramientas** (sin cambios en la app): `todo.js`, una sola orden que revisa todo; publicar revisa solo lo que corresponde a lo que cambió; lista de revisión a ojo. `toques.js` estaba rota y quedó reparada; `siguiente.js`, `fondo.js` y `lenguaje.js` ahora dicen si pasa.
+
 ## 3.17.4 — 2026-12-25 (archivos v108)
 - **Orden de los repositorios** (sin cambios en la app): se desarrolla y se publica desde aquí; `a-produccion.js` arma la app de las familias y se detiene si queda algo de pruebas. Reglas más cortas, con guías aparte para dibujar y publicar. Los documentos antiguos pasaron al repositorio privado.
 

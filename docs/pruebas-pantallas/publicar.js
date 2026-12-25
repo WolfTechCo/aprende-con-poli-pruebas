@@ -4,7 +4,7 @@
    Antes: escribir a mano la entrada «## X.Y.Z — AAAA-MM-DD» arriba en CHANGELOG.md (la herramienta le pone «(archivos vNN)»).
    Hace, en orden (y se detiene con un mensaje claro si algo falla):
      1. Sube la versión en los 3 lugares: ?v= de index.html, VERSION de sw.js (+1) y APP_VER de js/actualiza.js.
-     2. Revisa: revisar.js rápido con todos los capítulos, actualizar.js y que la app de las familias se pueda armar (a-produccion.js).
+     2. Revisa con todo.js cambio (según los archivos que cambiaron) y que la app de las familias se pueda armar (a-produccion.js).
      3. Commit con todo lo pendiente, push al `main` de pruebas y espera a que GitHub termine de publicar.
      4. Anota la versión en poli-referencias/planes/AHORA.md, si ese repositorio está al lado.
    A producción no pasa nada: eso es a-produccion.js y un Pull Request que une el dueño. */
@@ -49,18 +49,10 @@ const ponerVersion = (dir, n) => {
 
   /* 2. revisión */
   if (!opt('sin-revisar')) {
-    paso('2 · Revisión (revisar.js rápido, todos los capítulos, y actualizar.js)');
-    for (const [script, a] of [['revisar.js', ['rapido', 'todos']], ['actualizar.js', []]]) {
-      const r = spawnSync('node', [path.join(__dirname, script), ...a], { cwd: __dirname, encoding: 'utf8', timeout: 900000 });
-      const salida = (r.stdout || '') + (r.stderr || '');
-      // fallas ya anotadas como pendientes (fallas-conocidas.txt) no detienen; cualquier otra sí
-      const conocidas = new Set(fs.readFileSync(path.join(__dirname, 'fallas-conocidas.txt'), 'utf8').split('\n').map(l => l.replace(/#.*/, '').trim().replace(/\s+/g, ' ')).filter(Boolean));
-      const fallas = salida.split('\n').filter(l => l.startsWith('FALLA')), nuevas = fallas.filter(l => !conocidas.has(l.split(/\s+/).slice(1, 3).join(' ')));
-      const resumen = salida.split('\n').filter(l => /^(NO PASA|PASA)|ERROR/.test(l));
-      console.log('  ' + [...nuevas, ...resumen].slice(-8).join('\n  ') + (fallas.length > nuevas.length ? `\n  (${fallas.length - nuevas.length} fallas ya conocidas, en fallas-conocidas.txt)` : ''));
-      const malo = script === 'revisar.js' ? nuevas.length > 0 || /ERROR|error de la app/.test(salida) || !resumen.length : r.status !== 0 || !/PASA/.test(salida) || /NO PASA/.test(salida);
-      if (malo) alto(`${script} no pasa: arréglalo y vuelve a correr publicar.js (la versión ya quedó puesta; se vuelve a calcular igual).`);
-    }
+    paso('2 · Revisión (todo.js cambio: solo lo que corresponde a lo que cambió)');
+    const r = spawnSync('node', [path.join(__dirname, 'todo.js'), 'cambio'], { cwd: __dirname, encoding: 'utf8', timeout: 900000 });
+    console.log('  ' + ((r.stdout || '') + (r.stderr || '')).trim().split('\n').join('\n  '));
+    if (r.status !== 0 || !/(^|\n)PASA/.test(r.stdout || '')) alto('La revisión no pasa: arréglalo y vuelve a correr publicar.js (la versión ya quedó puesta; se vuelve a calcular igual). Detalle en capturas/todo/.');
   } else paso('2 · Revisión saltada (--sin-revisar)');
   { const p = spawnSync('node', [path.join(__dirname, 'a-produccion.js')], { encoding: 'utf8' }); console.log('  ' + (p.stdout + p.stderr).trim().split('\n').join('\n  ')); if (p.status) alto('La app de las familias no se podría armar con esto: arréglalo antes de publicar.'); }
 

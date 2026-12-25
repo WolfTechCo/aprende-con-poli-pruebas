@@ -12,7 +12,7 @@ const N = +(process.argv[2] || 5);
   await p.goto('http://127.0.0.1:8766/');
   await p.evaluate(() => { localStorage.clear(); for (const [k, v] of [['poli-recorrido-visto', '99'], ['poli-recorrido-ajustes-visto', '99'], ['poli-novedades-visto', '9.9.9']]) localStorage.setItem(k, v); });
   await p.reload(); await p.waitForTimeout(300);
-  const id = await p.evaluate(n => { addProfile('Ana', 'a'); save.voice = false; persist(); return CH[n].figs[0].id; }, N);
+  await p.evaluate(() => { addProfile('Ana', 'a'); save.voice = false; persist(); });
   const cdp = await ctx.newCDPSession(p);
   const dedo = async (x, y, ms) => { // toque de dedo con duración
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
@@ -21,7 +21,9 @@ const N = +(process.argv[2] || 5);
   };
   for (const [caso, toque] of [['toque corto', async (x, y) => dedo(x, y, 60)], ['dedo apoyado 0,6 s', async (x, y) => dedo(x, y, 600)],
     ['dos toques rápidos', async (x, y) => { await dedo(x, y, 50); await p.waitForTimeout(90); await dedo(x, y, 50); }]]) {
-    await p.evaluate(i => go('game', { id: i, k: 'g1' }), id); await p.waitForTimeout(500);
+    /* algunas preguntas se responden tocando el dibujo (desde la 3.10): aquí se busca una con tarjetas */
+    let hay = false; for (let v = 0; v < 16 && !hay; v++) { await p.evaluate(([n, v]) => { const F = CH[n].figs[v % CH[n].figs.length]; go('game', { id: F.id, k: v % 8 < 4 ? 'g2' : 'g1' }); }, [N, v]); await p.waitForTimeout(450); hay = !!(await p.$('.opt')); }
+    if (!hay) { malos++; out.push(`FALLA ${caso}: ningún juego del capítulo muestra tarjetas`); continue; }
     // dónde está la primera respuesta (la pregunta siguiente usa el mismo lugar)
     const box = await p.evaluate(() => { const r = document.querySelector('.opt').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
     await p.evaluate(() => [...document.querySelectorAll('.opt')].find(o => o.__ok || o.dataset.ok === '1') ?.click());

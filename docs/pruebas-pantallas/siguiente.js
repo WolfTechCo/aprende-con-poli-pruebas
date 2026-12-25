@@ -2,11 +2,12 @@
 const { chromium } = require('playwright');(async()=>{await require('./servidor')();const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>console.log('ERR',e.message));
 await p.addInitScript(()=>{let ha=false,h;const v={lang:'es-CL',name:'Falsa'};const s={getVoices:()=>[v],speak(u){ha=true;clearTimeout(h);u.onstart&&u.onstart();h=setTimeout(()=>{ha=false;u.onend&&u.onend()},2000)},cancel(){ha=false;clearTimeout(h)},get speaking(){return ha},pending:false};Object.defineProperty(window,'speechSynthesis',{value:s});window.SpeechSynthesisUtterance=function(t){this.text=t}});
 await p.goto('http://127.0.0.1:8766/');await p.evaluate(()=>{for(const k of['poli-recorrido-visto','poli-recorrido-ajustes-visto'])localStorage.setItem(k,'99');localStorage.setItem('poli-novedades-visto','9.9.9')});await p.reload();await p.waitForTimeout(300);await p.mouse.click(5,840);
+const malos=[],ve=(n,v,q)=>{console.log(n+':',v);if(!q.every(x=>v.includes(x)))malos.push(`${n}: esperaba ${q.join(' y ')} y salió ${v}`)};
 const e=()=>p.evaluate(()=>{const a=document.querySelector('#action');return `${a.className}|${getComputedStyle(a).visibility}|dis:${a.disabled}`});
 await p.evaluate(()=>{addProfile('Ana','a');save.voice=true;save.ch=5;go('lesson',{id:'mtabla2'})});
-await p.waitForTimeout(600);console.log('hablando:',await e());await p.waitForTimeout(2300);console.log('terminó:',await e());
-await p.click('#action');await p.waitForTimeout(400);console.log('paso 2 hablando:',await e());await p.click('#btnBack');await p.waitForTimeout(400);console.log('volver al paso 1 ya visto:',await e());
-await p.evaluate(()=>{prog('mtabla2').lesson=true;go('lesson',{id:'mtabla2'})});await p.waitForTimeout(400);console.log('lección ya hecha:',await e());
-await p.evaluate(()=>{prog('mtabla2').lesson=false;save.voice=false;go('lesson',{id:'mtabla2'})});await p.waitForTimeout(400);console.log('sin voz:',await e());
-await p.evaluate(()=>{save.voice=true;go('lesson',{id:'mfecha'})});await p.waitForTimeout(300);await p.evaluate(()=>go('map'));await p.waitForTimeout(2600);console.log('salió al mapa:',await e(),await p.evaluate(()=>document.querySelector('#action').hidden));
-await p.evaluate(()=>go('lesson',{id:'tri'}));await p.waitForTimeout(2700);await p.click('#action');await p.waitForTimeout(2600);console.log('paso con acción (contar lados):',await e());await b.close()})()
+await p.waitForTimeout(600);ve('hablando',await e(),['hidden']);await p.waitForTimeout(2300);ve('terminó',await e(),['visible','dis:false']);
+await p.click('#action');await p.waitForTimeout(400);ve('paso 2 hablando',await e(),['hidden']);await p.click('#btnBack');await p.waitForTimeout(400);ve('volver al paso 1 ya visto',await e(),['visible','dis:false']);
+await p.evaluate(()=>{prog('mtabla2').lesson=true;go('lesson',{id:'mtabla2'})});await p.waitForTimeout(400);ve('lección ya hecha',await e(),['visible','dis:false']);
+await p.evaluate(()=>{prog('mtabla2').lesson=false;save.voice=false;go('lesson',{id:'mtabla2'})});await p.waitForTimeout(400);ve('sin voz',await e(),['visible','dis:false']);
+await p.evaluate(()=>{save.voice=true;go('lesson',{id:'mfecha'})});await p.waitForTimeout(300);await p.evaluate(()=>go('map'));await p.waitForTimeout(2600);ve('salió al mapa','botón oculto: '+await p.evaluate(()=>document.querySelector('#action').hidden),['true']);
+await p.evaluate(()=>go('lesson',{id:'tri'}));await p.waitForTimeout(2700);await p.click('#action');await p.waitForTimeout(2600);ve('paso con acción (contar lados)',await e(),['visible','dis:true']);const bien=!malos.length;console.log(bien?'PASA: «Siguiente» espera a Poli':'NO PASA:\n- '+malos.join('\n- '));process.exitCode=bien?0:1;await b.close()})()
