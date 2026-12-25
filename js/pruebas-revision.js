@@ -1,7 +1,7 @@
 'use strict';
 /* =========================================================
    SOLO PARA EL AMBIENTE DE PRUEBAS. NO pasar a la app final.
-   Modo revisión (idea 50 de la dueña): tocar la etiqueta «🧪 ✏️» de arriba, tocar lo que se ve mal, escribir una frase y seguir jugando.
+   Modo revisión (idea 50 del dueño): tocar la etiqueta «🧪 ✏️» de arriba, tocar lo que se ve mal, escribir una frase y seguir jugando.
    Cada nota guarda la pantalla exacta (su dibujo, el tamaño y el punto tocado), sin el nombre del jugador, en este aparato (IndexedDB aparte del
    progreso). «Enviar» arma un archivo para adjuntarlo en el chat; se mira con docs/pruebas-pantallas/revision-ver.js.
    ========================================================= */
@@ -30,7 +30,7 @@
       const a = document.createElement('div'); a.id = 'rvAro'; a.style.left = x + 'px'; a.style.top = y + 'px'; document.body.append(a);
       const p = panel('<h2>¿Qué ves aquí?</h2><textarea aria-label="Tu comentario" placeholder="Por ejemplo: la puerta topa con la rueda"></textarea><div class="f"><button class="p">Guardar</button><button class="n">Cancelar</button></div>', y > innerHeight * .5), t = p.querySelector('textarea'); t.focus();
       p.querySelector('.n').onclick = quita; p.querySelector('.p').onclick = async () => { nota.texto = t.value.trim(); if (!nota.texto) return t.focus(); await hace([], [nota]); lista('Nota guardada.'); }; }; };
-  /* tutorial (dueña, 25-12: «para cuando se me olvide como ocupar»): página de lectura con capturas; se abre sola la primera vez. Capturas: ayuda-revision/ */
+  /* tutorial (dueño, 25-12: «para cuando se me olvide como ocupar»): página de lectura con capturas; se abre sola la primera vez. Capturas: ayuda-revision/ */
   const PASOS = [['Toca la etiqueta de arriba', 'Está en todas las pantallas de la app de pruebas. El número dice cuántas notas te falta enviar.'], ['Toca «Marcar algo»', 'La pantalla queda con un borde naranjo y espera tu toque.'], ['Toca justo lo que ves mal', 'Aparece un aro rojo en ese lugar.'], ['Escribe una frase y guarda', 'Sirve decir qué ves y qué esperabas: «la puerta topa con la rueda, debería ir entre las dos».'], ['Sigue por toda la app', '«Marcar otra cosa» es para la misma pantalla. «Seguir jugando», para ir a otra. Puedes cerrar la app y seguir otro día.'], ['Envía el archivo', 'Toca «Enviar», guarda o comparte el archivo y adjúntalo en el chat de Claude. Las notas quedan con «✓ enviada».']];
   const ayuda = () => { quita(); try { localStorage.setItem('poli-revision-ayuda', '1'); } catch (e) {} const p = panel(`<h2>Cómo usar el modo revisión</h2>${PASOS.map(([t, x], i) => `<figure><h3>${i + 1}. ${t}</h3><p>${x}</p><img src="ayuda-revision/${i + 1}.jpg" alt="" width="780" loading="lazy"></figure>`).join('')}
       <h3>Si te equivocas</h3><p>«Deshacer» recupera lo último que guardaste, borraste o enviaste, y «Rehacer» lo vuelve a poner. Funcionan mientras no cierres la app.</p><h3 style="margin-top:14px">Qué se guarda</h3><p>Solo lo que marcas: la pantalla, el lugar y tu frase, sin el nombre del jugador. Queda en este aparato; en otro celular o tablet es otra lista.</p><div class="f"><button class="p k">Entendido</button></div>`); p.classList.add('ay'); p.scrollTop = 0; p.querySelector('.k').onclick = () => lista(); };
