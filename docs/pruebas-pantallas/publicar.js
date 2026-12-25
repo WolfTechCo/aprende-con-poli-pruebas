@@ -1,22 +1,18 @@
-/* Publicar en PRUEBAS con un solo comando (pendiente 21). Uso, desde cualquier carpeta:
-     node docs/pruebas-pantallas/publicar.js 3.6.16 "Qué cambia (para el mensaje del commit)"
-     opciones: --sin-revisar (salta revisar.js y actualizar.js) · --pruebas=<carpeta> (por defecto ../aprende-con-poli-pruebas)
-               --no-esperar (no espera a que GitHub termine de publicar)
+/* Publicar en PRUEBAS con un solo comando. Desde el 25-12-2026 se trabaja directo en este repositorio (antes, en una rama de la app final). Uso:
+     node docs/pruebas-pantallas/publicar.js 3.18.0 "Qué cambia (para el mensaje del commit)"
+     opciones: --sin-revisar (salta revisar.js y actualizar.js) · --no-esperar (no espera a que GitHub termine de publicar)
    Antes: escribir a mano la entrada «## X.Y.Z — AAAA-MM-DD» arriba en CHANGELOG.md (la herramienta le pone «(archivos vNN)»).
    Hace, en orden (y se detiene con un mensaje claro si algo falla):
-     1. Sube la versión en los 3 lugares de la app: ?v= de index.html, VERSION de sw.js (+1) y APP_VER de js/actualiza.js.
-     2. Revisa: revisar.js rápido con todos los capítulos y actualizar.js (los dos deben decir PASA).
-     3. Commit con todo lo pendiente en la rama actual de la app y push.
-     4. Pasa a pruebas los commits de esta rama que aún no están en el `main` de pruebas (cherry-pick -x), resolviendo los
-        choques de siempre (index.html y sw.js: se queda con lo de pruebas y pone la versión nueva); otro choque → se detiene.
-     5. Push al `main` de pruebas y espera a que GitHub termine de publicar la página (pages build and deployment).
-   No pasa nada a producción: eso sigue siendo un Pull Request que une la dueña. */
+     1. Sube la versión en los 3 lugares: ?v= de index.html, VERSION de sw.js (+1) y APP_VER de js/actualiza.js.
+     2. Revisa: revisar.js rápido con todos los capítulos, actualizar.js y que la app de las familias se pueda armar (a-produccion.js).
+     3. Commit con todo lo pendiente, push al `main` de pruebas y espera a que GitHub termine de publicar.
+     4. Anota la versión en poli-referencias/planes/AHORA.md, si ese repositorio está al lado.
+   A producción no pasa nada: eso es a-produccion.js y un Pull Request que une el dueño. */
 const { execSync, spawnSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const APP = path.join(__dirname, '..', '..');
 const args = process.argv.slice(2), opt = n => args.find(a => a.startsWith('--' + n));
 const [ver, msg = ''] = args.filter(a => !a.startsWith('--'));
-const PRU = path.resolve(APP, (opt('pruebas=') || '').split('=')[1] || '../aprende-con-poli-pruebas');
 const sh = (c, cwd = APP) => execSync(c, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const paso = t => console.log(`\n▶ ${t}`);
 const alto = t => { console.error(`\n✋ ${t}`); process.exit(1); };
@@ -24,7 +20,7 @@ const leer = f => fs.readFileSync(path.join(APP, f), 'utf8'), escribir = (f, s) 
 const COAUTOR = process.env.POLI_FIRMA || ''; // líneas finales del commit (por ejemplo Co-Authored-By y Claude-Session)
 
 if (!/^\d+\.\d+\.\d+$/.test(ver || '')) alto('Falta la versión X.Y.Z. Ejemplo: node docs/pruebas-pantallas/publicar.js 3.6.16 "Arreglo del toque"');
-if (!fs.existsSync(path.join(PRU, '.git'))) alto(`No encuentro el repositorio de pruebas en ${PRU} (usa --pruebas=<carpeta>)`);
+if (!fs.existsSync(path.join(APP, 'js/pruebas.js'))) alto('Esto se corre en aprende-con-poli-pruebas, no en la app final.');
 
 /* versión de archivos dentro de index.html y sw.js de una carpeta */
 const versionesDe = dir => ({ v: [...new Set((fs.readFileSync(path.join(dir, 'index.html'), 'utf8').match(/\?v=(\d+)/g) || []))], sw: (fs.readFileSync(path.join(dir, 'sw.js'), 'utf8').match(/const VERSION = 'v(\d+)'/) || [])[1] });
@@ -37,24 +33,19 @@ const ponerVersion = (dir, n) => {
 (async () => {
   /* 1. versión */
   paso('1 · Versión');
-  const rama = sh('git rev-parse --abbrev-ref HEAD');
-  if (rama === 'main') alto('Estás en main de la app: trabaja en una rama (la de la sesión).');
+  if (sh('git rev-parse --abbrev-ref HEAD') !== 'main') alto('Pruebas se publica desde main.');
+  sh('git fetch -q origin main'); if (+sh('git rev-list --count HEAD..origin/main')) alto('Hay cambios publicados que no tienes aquí: git pull --ff-only origin main');
   const ant = versionesDe(APP);
   if (ant.v.length !== 1 || ant.v[0] !== `?v=${ant.sw}`) alto(`index.html (${ant.v.join(' ')}) y sw.js (v${ant.sw}) no coinciden: revísalos antes.`);
-  // con el commit de pruebas más nuevo también: la versión nueva debe ser mayor que la de los dos
-  sh('git fetch -q origin main', PRU);
-  const swPru = (sh('git show origin/main:sw.js', PRU).match(/const VERSION = 'v(\d+)'/) || [])[1] || 0;
-  // se calcula desde lo publicado (main de producción y de pruebas), así correrlo de nuevo da la misma versión
-  sh('git fetch -q origin main');
-  const swProd = (sh('git show origin/main:sw.js').match(/const VERSION = 'v(\d+)'/) || [])[1] || 0;
-  const n = Math.max(+swProd, +swPru) + 1;
+  // se calcula desde lo publicado, así correrlo de nuevo da la misma versión
+  const n = +(sh('git show origin/main:sw.js').match(/const VERSION = 'v(\d+)'/) || [])[1] + 1;
   let ch = leer('CHANGELOG.md');
   const cab = ch.match(/^## (\d+\.\d+\.\d+)[^\n]*/m);
   if (!cab || cab[1] !== ver) alto(`La primera entrada de CHANGELOG.md es «${cab ? cab[0] : '—'}». Escribe arriba «## ${ver} — ${new Date().toISOString().slice(0, 10)}» con lo que cambia.`);
   ch = ch.replace(cab[0], cab[0].replace(/\s*\(archivos v\d+[^)]*\)/, '') + ` (archivos v${n})`); escribir('CHANGELOG.md', ch);
   ponerVersion(APP, n);
   escribir('js/actualiza.js', leer('js/actualiza.js').replace(/const APP_VER = '[^']*'/, `const APP_VER = '${ver}'`));
-  console.log(`  ${ver} · archivos v${n} (producción tiene v${swProd}, pruebas v${swPru})`);
+  console.log(`  ${ver} · archivos v${n} (estaba en v${n - 1})`);
 
   /* 2. revisión */
   if (!opt('sin-revisar')) {
@@ -71,59 +62,23 @@ const ponerVersion = (dir, n) => {
       if (malo) alto(`${script} no pasa: arréglalo y vuelve a correr publicar.js (la versión ya quedó puesta; se vuelve a calcular igual).`);
     }
   } else paso('2 · Revisión saltada (--sin-revisar)');
+  { const p = spawnSync('node', [path.join(__dirname, 'a-produccion.js')], { encoding: 'utf8' }); console.log('  ' + (p.stdout + p.stderr).trim().split('\n').join('\n  ')); if (p.status) alto('La app de las familias no se podría armar con esto: arréglalo antes de publicar.'); }
 
   /* 3. commit y push de la app */
-  paso(`3 · Commit y push en la rama ${rama} de la app`);
+  paso('3 · Commit y push al main de pruebas');
   sh('git add -A');
   const titulo = `${ver}: ${msg || 'publicar en pruebas'} (archivos v${n})`;
   if (sh('git status --porcelain')) {
     fs.writeFileSync(path.join(__dirname, '.msg'), titulo + (COAUTOR ? `\n\n${COAUTOR}` : ''));
     sh(`git commit -q -F "${path.join(__dirname, '.msg')}"`); fs.unlinkSync(path.join(__dirname, '.msg'));
   }
-  sh(`git push -q -u origin ${rama}`);
-  console.log('  ' + sh('git log --oneline -1'));
-
-  /* 4. pasar a pruebas los commits de la rama que faltan */
-  paso('4 · Pasar a pruebas');
-  if (sh('git status --porcelain', PRU)) alto(`El repositorio de pruebas (${PRU}) tiene cambios sin guardar: revísalo antes.`);
-  sh('git checkout -q main', PRU); sh('git merge -q --ff-only origin/main', PRU);
-  sh(`git fetch -q "${APP}" ${rama}`, PRU);
-  const enApp = sh(`git rev-list --reverse --no-merges origin/main..${rama}`).split('\n').filter(Boolean);
-  const logPru = sh('git log -400 --format=%B%x00', PRU);
-  const titulos = new Set(logPru.split('\0').map(b => b.trim().split('\n')[0]));
-  const faltan = enApp.filter(c => !logPru.includes(`cherry picked from commit ${c}`) && !titulos.has(sh(`git log -1 --format=%s ${c}`)));
-  if (!faltan.length) console.log('  (no hay commits nuevos que pasar)');
-  for (const c of faltan) {
-    const r = spawnSync('git', ['cherry-pick', '-x', c], { cwd: PRU, encoding: 'utf8' });
-    if (r.status !== 0) {
-      const choques = sh('git diff --name-only --diff-filter=U', PRU).split('\n').filter(Boolean);
-      const raros = choques.filter(f => !['index.html', 'sw.js', 'CLAUDE.md'].includes(f));
-      if (raros.length) { spawnSync('git', ['cherry-pick', '--abort'], { cwd: PRU }); alto(`Choque en ${raros.join(', ')} al pasar ${c.slice(0, 7)}: hay que resolverlo a mano.`); }
-      sh('git checkout --ours index.html sw.js', PRU); // lo de pruebas (etiqueta 🧪, prefijo pruebas-poli-) se mantiene
-      if (choques.includes('CLAUDE.md')) { sh('git checkout --ours CLAUDE.md', PRU); sh('git add CLAUDE.md', PRU); } // pruebas tiene el suyo, corto
-      ponerVersion(PRU, n); sh('git add index.html sw.js', PRU);
-      sh('git -c core.editor=true cherry-pick --continue', PRU);
-    }
-    console.log('  + ' + sh('git log --oneline -1', PRU));
-  }
-  // la versión de pruebas queda igual a la de la app (aunque no haya habido choque)
-  const vp = versionesDe(PRU);
-  if (vp.v.length !== 1 || vp.v[0] !== `?v=${n}` || vp.sw !== String(n)) {
-    ponerVersion(PRU, n); sh('git add index.html sw.js', PRU);
-    sh(`git commit -q -m "Pruebas: archivos v${n}"`, PRU);
-  }
-  const appVerPru = (fs.readFileSync(path.join(PRU, 'js/actualiza.js'), 'utf8').match(/const APP_VER = '([^']*)'/) || [])[1];
-  if (appVerPru !== ver) alto(`En pruebas APP_VER quedó en ${appVerPru}, no en ${ver}: revisa js/actualiza.js de pruebas.`);
-  if (!/pruebas-poli-/.test(fs.readFileSync(path.join(PRU, 'sw.js'), 'utf8'))) alto('El sw.js de pruebas perdió el prefijo pruebas-poli-: revisa antes de subir.');
-
-  /* 5. subir y esperar a GitHub */
-  paso('5 · Push al main de pruebas');
-  sh('git push -q origin main', PRU);
-  const sha = sh('git rev-parse HEAD', PRU);
+  if (!/pruebas-poli-/.test(leer('sw.js'))) alto('El sw.js perdió el prefijo pruebas-poli-: revisa antes de subir.');
+  sh('git push -q origin main');
+  const sha = sh('git rev-parse HEAD');
   console.log(`  ${sha.slice(0, 7)} subido`);
   if (!opt('no-esperar')) {
     process.stdout.write('  esperando a GitHub Pages');
-    const repo = (sh('git remote get-url origin', PRU).match(/github\.com[/:]([^/]+\/[^/.]+)/) || [])[1];
+    const repo = (sh('git remote get-url origin').match(/github\.com[/:]([^/]+\/[^/.]+)/) || [])[1];
     let estado = '';
     for (let i = 0; i < 40 && !/completed/.test(estado); i++) {
       await new Promise(r => setTimeout(r, 15000)); process.stdout.write('.');
@@ -131,5 +86,8 @@ const ponerVersion = (dir, n) => {
     }
     console.log(`\n  GitHub Pages: ${estado || 'no se vio terminar (revisar después)'}`);
   }
+  /* la versión queda anotada en AHORA; el estado y lo que sigue los escribe quien trabaja */
+  const ah = path.join(APP, '..', 'poli-referencias', 'planes', 'AHORA.md');
+  if (fs.existsSync(ah)) { fs.writeFileSync(ah, fs.readFileSync(ah, 'utf8').replace(/pruebas \d+\.\d+\.\d+ \(v\d+\)/, `pruebas ${ver} (v${n})`)); console.log('  AHORA: versión anotada. Falta revisar qué sigue, guardar y correr revisar-orden.js en poli-referencias.'); }
   console.log(`\n✅ Pruebas en ${ver} (archivos v${n}). La app de pruebas se actualiza sola al abrirla.`);
 })().catch(e => alto(e.stderr || e.message));

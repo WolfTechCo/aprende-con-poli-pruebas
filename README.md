@@ -1,8 +1,8 @@
 > ## 🧪 Este es el AMBIENTE DE PRUEBAS
 > Aquí se prueban las entregas antes de pasarlas a la app que usan las familias, que está en el repositorio
 > [`aprende-con-poli`](https://github.com/WolfTechCo/aprende-con-poli). Se publica en https://wolftechco.github.io/aprende-con-poli-pruebas/
-> con la etiqueta «🧪 Pruebas», guarda su progreso aparte del de la app final y puede tener cosas a medias. El resto de este
-> documento describe la app (es el mismo de la app final).
+> con la etiqueta «🧪 Pruebas», guarda su progreso aparte del de la app final y puede tener cosas a medias. Desde el
+> 25-12-2026 aquí también se desarrolla la app y viven sus herramientas. El resto de este documento describe la app.
 
 # Aprende con Poli
 
@@ -109,5 +109,5 @@ GitHub Pages: *Settings → Pages → Deploy from a branch → `main` / `/ (root
 - `js/adultos.js`: Rincón de adultos · `js/opinion.js`: reporte de uso y opinión
 - `js/novedades.js`: novedades para quien usa la app (`APPVER` y `NEWS`) · `js/recorrido.js`: recorrido con Poli (`TOURVER`)
 - `CHANGELOG.md`: historial técnico de versiones · el plan (estado, reglas acordadas y próximas entregas) está en un repositorio privado del equipo
-- `PENDIENTES.md`: ideas anotadas para más adelante · `docs/`: investigación de mercado, plan de voz y boceto de diseño
+- `docs/`: cómo dibujar, cómo publicar y las herramientas de revisión
 - `CLAUDE.md`: reglas del proyecto para las sesiones con Claude

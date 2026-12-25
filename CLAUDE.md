@@ -1,12 +1,48 @@
-# Aprende con Poli (pruebas)
+# Aprende con Poli · pruebas y desarrollo
 
-**Las reglas del proyecto están en el `CLAUDE.md` de `aprende-con-poli`** (https://github.com/WolfTechCo/aprende-con-poli/blob/main/CLAUDE.md): leerlo primero. Aquí solo va lo propio de pruebas, para no mantener dos copias (aprobado por el dueño, 23-12-2026).
+App web estática (HTML, CSS y JS puro, sin build) de matemática para educación básica, guiada por la mascota Poli. **Aquí se trabaja desde el 25-12-2026:** la app, sus herramientas y su historial.
 
-## ⚠️ Este es el AMBIENTE DE PRUEBAS (`aprende-con-poli-pruebas`)
-- Se publica en https://wolftechco.github.io/aprende-con-poli-pruebas/ con la etiqueta "🧪 Pruebas". La app final está en el repositorio `aprende-con-poli` (la que usan las familias).
-- Aquí **se puede subir directo a `main`** para que el dueño pruebe después; no hace falta Pull Request. La regla de rama y Pull Request es para el repositorio final.
-- `main` de pruebas = lo que se está probando **más** las cosas solo de pruebas. Lo publica `node docs/pruebas-pantallas/publicar.js` desde la rama de `aprende-con-poli`.
-- **Solo de pruebas, NUNCA pasar a la app final:** este bloque del `CLAUDE.md`, `js/pruebas.js` (etiqueta 🧪), `js/pruebas-revision.js` (modo revisión: se toca la etiqueta y se dejan notas; su tutorial usa `ayuda-revision/`), `js/pruebas-clave.js` (progreso aparte de la app final), sus líneas en `index.html` y `sw.js`, el prefijo `pruebas-poli-` del `sw.js`, el aviso de ambiente de pruebas al inicio del `README.md`, los íconos de `icons/` (con franja "PRUEBAS"), `manifest.webmanifest` (nombre "Poli (pruebas)") y el `apple-mobile-web-app-title`.
-- Para pasar algo a la app final: rama en `aprende-con-poli` con solo los commits aprobados (`cherry-pick`, sin lo anterior) y Pull Request hacia su `main`. Los dos repositorios comparten historia.
-- Respaldos (desde el 02-12-2026 son **etiquetas**, ya no ramas): `respaldo/integrada-2.8.6` (todo lo hecho antes de reordenar), `respaldo/produccion` (copia de `main` de la app final al sembrar), `respaldo/feature-*` y `respaldo/ccr-2ea131ef-01fax2`. Para mirar uno: `git checkout respaldo/<nombre>` (o crear una rama desde la etiqueta). Ramas: solo `main`.
-- El progreso de cada app se guarda aparte (direcciones distintas).
+| Repositorio | Para qué | Cómo cambia |
+|---|---|---|
+| `aprende-con-poli-pruebas` (público) | Desarrollo, herramientas y app de pruebas | Directo a `main` |
+| `aprende-con-poli` (público) | Solo la app que usan las familias | Pull Request que pide o une el dueño |
+| `poli-referencias` (privado) | Información: en qué estamos, pendientes, decisiones y libros | Su rama y `main` |
+
+Al empezar: leer `poli-referencias/planes/AHORA.md` (se carga sola si ese repositorio está conectado; si no, conectarlo) y la decisión del tema en `planes/decisiones/`. Antes de tocar algo, `git pull` en los tres: puede haber otro chat trabajando.
+
+## Con el dueño
+- Explicar en simple y en español de Chile. Citarlo textual; lo que encuentran las herramientas se dice aparte.
+- **Primero bocetos con capturas** (2 o 3 opciones y una recomendada) en dibujos nuevos, diseño o lo que toque todos los capítulos; después se construye. Lo que no necesita decisión se avanza solo.
+- Juntar las decisiones en pocas páginas con botones. Si ya vio algo, mostrar «Antes» y «Ahora».
+- Revisa él solo: lo que le llega ya pasó por las herramientas y por una revisión a ojo.
+- Al empezar una etapa, avisar qué modelo conviene.
+
+## Cómo habla la app
+- Para el niño o la niña en sí, no para una edad fija: textos cortos que inviten a descubrir. Lo de adultos va aparte.
+- El nombre, al saludar y al celebrar; `gx('campeona', 'campeón')` para niña o niño.
+- **Poli no repite el título:** lee la pregunta y da una pista de cómo mirar (`PISTAS`), nunca la respuesta. En el Gran Desafío no hay pistas.
+- Una idea por pantalla en lo difícil: título corto y dibujo antes que números.
+- Lo que Poli nombra se ilumina o salta, y con su color si hay partes que distinguir (`{1|día}`). Al equivocarse, la pista es corta y también se ve.
+- Comparaciones con «que»; en las frases «un» o «una», en los rótulos el número. Sin «número: número» en la voz, porque lo lee como hora.
+
+## Cómo se ve
+- **Todo cabe sin deslizar y llena bien el espacio,** salvo el mapa en celular, el Rincón de adultos y las novedades. Planear cada pantalla por tamaño antes de construir: acostado, dibujo a un lado y respuestas al otro; de pie, sin que quede chico y espaciado. Si no cabe, proponer ideas antes de dejar que se deslice.
+- Lo que se toca, 44 px o más; las letras, 12 px o más (excepto las 100 casillas de la tabla del 1000 y rótulos dentro de dibujos). Contraste 4,5 a 1, o 3 a 1 si son grandes, medido sobre el fondo real.
+- **Botones:** morado avanza, blanco secundario, rojo suave borra. El verde es solo «correcto» y el dorado solo premios, para que el color signifique siempre lo mismo.
+- La flecha es un paso atrás y la islita vuelve a la isla. Usar los diseños que ya existen antes de inventar otro.
+- Dibujar: `docs/como-dibujar.md`.
+
+## Cómo funciona
+- Lo ganado nunca se pierde. La clave `poligonos-magicos-v1` no cambia, porque ahí está el progreso de las familias; renombrar, unir o eliminar una isla exige un paso en `MIGRATIONS`.
+- Ejercicios al azar, sin repetir en la sesión (`freshQ`), con una sola respuesta correcta.
+- No cortar a Poli: avanzar con `afterSay`. «Siguiente» aparece cuando termina.
+- Lo nuevo va completo: lección, juegos, Gran Desafío, stickers, Repaso, Mi avance y medallas.
+- Caras, aristas y vértices salen de `stats(id)`.
+- Hoy nada sale del aparato (CSP `'self'`); los datos externos se limpian (`cleanName`, `cleanProfile`). Si algo va a salir, primero las condiciones del punto 36b, en la historia de `poli-referencias`.
+- Dependencias: pocas y guardadas dentro de la app, para que funcione sin internet.
+- Las imágenes de terceros nunca entran a los repositorios públicos.
+
+## Probar y publicar
+- `docs/pruebas-pantallas/LEEME.md` dice qué herramienta usar. Para ir probando, `revisar.js rapido todos`; para cerrar, `completo todos normas`. Orden: tablet, celular, PC. **Además, mirar las láminas:** las herramientas no ven si algo es lindo.
+- Cada error que se escape se vuelve regla de una herramienta. Mejorarlas, juntarlas o archivarlas para que la caja siga ordenada.
+- Publicar: `docs/como-publicar.md`. Lo «solo de pruebas» (`js/pruebas*.js`, `ayuda-revision/`, íconos con franja, nombre y prefijo `pruebas-poli-`) lo quita `a-produccion.js`, que se detiene si queda algo.

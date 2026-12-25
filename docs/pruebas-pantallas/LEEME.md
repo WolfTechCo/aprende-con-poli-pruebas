@@ -4,14 +4,8 @@ Scripts para revisar la app en muchos tamaños de pantalla. No se cargan en la a
 y `require('playwright')` (ya instalado en el ambiente de Claude Code). **El servidor se enciende solo** (`servidor.js`); si en
 el puerto ya hay uno de otra carpeta (por ejemplo, de la app de pruebas), la herramienta se detiene y avisa.
 
-## `publicar.js`: publicar en pruebas con un solo comando
-```
-node docs/pruebas-pantallas/publicar.js 3.6.16 "qué cambia"      # antes: escribir «## 3.6.16 — fecha» arriba en CHANGELOG.md
-```
-Sube la versión en los 3 lugares (`?v=`, `VERSION`, `APP_VER`), corre `revisar.js rapido todos` y `actualizar.js` (si alguno no pasa,
-se detiene), hace commit y push en la rama de la app, pasa a `main` de pruebas los commits que faltan (resuelve solo los choques de
-`index.html` y `sw.js`, manteniendo lo de pruebas), sube y espera a que GitHub termine de publicar. Opciones: `--sin-revisar`,
-`--no-esperar`, `--pruebas=<carpeta>`. Firma de los commits: variable `POLI_FIRMA`. No toca producción (eso sigue siendo un Pull Request).
+## Publicar
+`publicar.js` publica en pruebas y `a-produccion.js` arma la app de las familias sin nada de pruebas. Paso a paso en `docs/como-publicar.md`.
 
 ## `revisar.js`: la revisión principal (rápida, en paralelo, dice «pasa / no pasa»)
 ```
@@ -29,7 +23,7 @@ node revisar.js tabV,celH 3,4       # solo esos tamaños y capítulos
 - **FALLA** (hay que arreglar): error de la app; algo se pasa de la pantalla (salvo donde se permite deslizar: mapa en celular,
   adultos, novedades); un dibujo o texto se sale de su tarjeta o botón; algo queda **cortado** por su caja o **tapado** por otra
   cosa (por ejemplo el «¡Nuevo!» bajo la cabecera).
-- **Aviso** (mirar): preguntas que usan menos del 70 % del alto; respuestas que no se ven parejas con el contenido (regla de la dueña:
+- **Aviso** (mirar): preguntas que usan menos del 70 % del alto; respuestas que no se ven parejas con el contenido (regla del dueño:
   casi iguales, o el contenido un poco más grande); lecciones bajo 55 %; pantallas que **empeoraron** 15 puntos o más respecto
   de la pasada anterior (`capturas/ultima.json`; las preguntas salen al azar, por eso solo se avisan bajas grandes).
   «se ve chico»: el dibujo podría crecer ×1,6 o más con el espacio que sobra (30 % del alto o más).
@@ -76,5 +70,5 @@ node voz.js                             # lo que la voz leería mal + reglas de 
   todo), con el azar fijo → `capturas/cambios.jpg` y `capturas/cambios-dibujos.jpg`. Sin nada compara con lo último subido; `v3.10.0`, con esa versión.
 - `velocidad.js <selector> <carpeta>`: compara qué tan fluido y pesado es algo en 3D (cuadros, peor pausa, imagen que se repinta). Correrla antes
   de llevar 3D a la app. Reglas aprendidas: repintar solo la cara, 30 cuadros por segundo, pausa al escribir y fuera de la vista.
-- **Mantener esta caja ordenada** (dueña, 24-12: «Siempre hay que estar mejorando las herramientas, fusionando/eliminando herramientas si aplica»):
+- **Mantener esta caja ordenada** (dueño, 24-12: «Siempre hay que estar mejorando las herramientas, fusionando/eliminando herramientas si aplica»):
   las de bocetos ya construidos se guardan en el repositorio privado, `planes/herramientas-antiguas/`.
