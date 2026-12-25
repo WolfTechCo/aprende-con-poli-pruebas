@@ -6,6 +6,10 @@ Lo que ven los apoderados dentro de la app está en `js/novedades.js` (*Novedade
 Formato de versión **X.Y.Z**: X = cambio grande (nueva materia o rediseño) · Y = capítulo o función nueva · Z = ajustes y arreglos.
 La versión de los archivos (`?v=` en `index.html` y `VERSION` en `sw.js`) es un número interno aparte.
 
+## 3.17.6 — 2026-12-25 (archivos v110)
+- **Botones más fáciles de tocar en celular y tablet** (volver, voz, escuchar otra vez, casita, «+», temas del Repaso y respuestas): vuelve el borde invisible de 44 px de la 3.7.0, que se había perdido en la 3.11.0. El dibujo no cambia.
+- **Herramienta** `botones.js`, dentro de `todo.js`, para que no vuelva a pasar.
+
 ## 3.17.5 — 2026-12-25 (archivos v109)
 - **Herramientas** (sin cambios en la app): `todo.js`, una sola orden que revisa todo; publicar revisa solo lo que corresponde a lo que cambió; lista de revisión a ojo. `toques.js` estaba rota y quedó reparada; `siguiente.js`, `fondo.js` y `lenguaje.js` ahora dicen si pasa.
 

@@ -1968,10 +1968,10 @@ svg .rseg.mira-ok{fill:rgba(126,214,80,.55)}
 /* zona de toque de 44 px o más sin cambiar el dibujo (norma: Apple 44, WCAG 2.5.5): un borde invisible alrededor de los botones
    chicos. Solo en pantallas que se tocan (con mouse, .round usa ::before para la flecha de su etiqueta) */
 @media (hover:none){
-  #replay,#bRepSel{position:relative}
-  .round::before,#replay::before,  .round{position:relative}
-  #replay::before{inset:-6px}
-    #bRepSel::before{inset:-18px 0 0;border-radius:12px}
+  :is(.round,#replay,#bRepSel,#bListo,#bTodos,.chap){position:relative}
+  :is(.round,.warr,#replay,#bRepSel,#bListo,#bTodos,.chap)::before{content:"";position:absolute;inset:-8px;border-radius:inherit}
+  .opt::before{content:"";position:absolute;inset:-4px;border-radius:inherit}
+  #bRepSel::before{inset:-22px 0 0;border-radius:12px}:is(#bListo,#bTodos)::before{inset:-11px 0 0}.chap::before{inset:-1px -4px}
   #starsPill{position:relative}#starsPill::before{content:"";position:absolute;inset:-6px 0;border-radius:99px}
 }
 .dots{position:relative;z-index:1} /* la zona de toque de la islita queda sobre el contenido */
@@ -2129,7 +2129,7 @@ svg .rseg.mira-ok{fill:rgba(126,214,80,.55)}
 .opt.txt:not(.mpic,.vopt,:has(svg)),.btn.mbtn,.btile,.ctab,.chap{min-height:44px}
 .opt small{font-size:max(15px,.62em)!important}
 .pm{min-width:44px;min-height:44px}
-@media (hover:none){#bTour,#bAdult,#bInstall{position:relative}:is(#bTour,#bAdult,#bInstall)::before{content:"";position:absolute;inset:-8px 0}}
+@media (hover:none){#bTour,#bAdult,#bInstall{position:relative}:is(#bTour,#bAdult,#bInstall)::before{content:"";position:absolute;inset:-8px -5px}}
 #app.stage .stepbody .hop em{font-size:max(12px,min(3cqh,4cqw,24px))}
 #action{min-height:44px}
 .nc1 *,.nc2 *,.nc3 *{color:inherit!important}.mbig.partes small{color:#fff!important}
