@@ -1449,6 +1449,10 @@ svg.mg:not(.arr){width:calc(var(--vw) * var(--u, .8px));height:auto;max-width:10
   #app.stage .stepbody>.qwrap>.nshape{grid-area:s}
   #app.stage .stepbody>.qwrap>.opts{grid-area:o;flex-wrap:nowrap}
   #app.stage .stepbody>.qwrap:has(>.nshape)>.opts{flex-direction:column;gap:2.6cqh;align-items:stretch}
+  /* figura o cuerpo suelto con respuestas de texto («¿Cómo se llama esta figura?»): dibujo a un lado y respuestas en columna al otro. En fila, tres nombres largos no cabían en tablet acostada (N12, 28-12) */
+  #app.stage .stepbody>.qwrap:has(>.qshape,>.qc3):has(.opt.txt){grid-template-areas:"q q" "s o";grid-template-columns:auto minmax(0,auto);justify-content:center;column-gap:clamp(24px,7cqw,110px);grid-template-rows:auto 1fr}
+  #app.stage .stepbody>.qwrap:has(.opt.txt)>.qshape,#app.stage .stepbody>.qwrap:has(.opt.txt)>.qc3{grid-area:s}
+  #app.stage .stepbody>.qwrap:has(>.qshape,>.qc3)>.opts:has(.opt.txt){flex-direction:column;flex-wrap:nowrap;gap:2.6cqh;align-items:stretch;width:auto}
   #app.stage .qwrap .opt{font-size:clamp(22px,min(12cqh,6cqw),56px);min-width:min(18cqw,40cqh,200px);padding:min(1.6cqh,14px) 2cqw;border-radius:min(3cqw,28px)}
   #app.stage .qwrap .opt.txt{font-size:clamp(18px,min(9cqh,4.4cqw),48px)}
   #app.stage .stepbody .qwrap:not(:has(>.nshape)) .opt svg.mgo{--u:min(calc(27cqw / 260), calc(52cqh / 200))}
