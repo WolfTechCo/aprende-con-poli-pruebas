@@ -64,6 +64,9 @@ node voz.js                             # lo que la voz leería mal + reglas de 
 - Las carpetas `capturas` y `propuesta` no se suben (están en `.gitignore`).
 
 - `vistas.js [app]`: calcula el auto y el bus en vista media desde un cuerpo 3D (ruedas, parachoques, parabrisas y espejos con la misma perspectiva). Con `app` lo escribe al final de `js/objetos.js`. Para otro vehículo u otro ángulo, se agrega ahí; no se retoca a mano.
+- `foto3d.js [modelos] [carpeta]`: saca la foto fija de un modelo 3D aprobado, con borde Gel (≈ 8 s). Lee los modelos de `poli-referencias` y deja las fotos en `capturas/fotos3d`; no toca la app.
+  Los cambios que son solo para la foto (cara, luces, espejos) están en `CAMBIOS`; si el modelo cambia y uno no calza, se detiene y avisa.
+  **Falta para publicar una foto:** (1) copiarla a `img/` de la app; (2) sumarla a `FILES` de `sw.js`, para que funcione sin internet; (3) agregar `img` a lo que copia `a-produccion.js`, que hoy solo lleva `js`, `css` y `fonts`; (4) probar sin conexión.
 - `lamina-dibujos.js mirar [grupo]`: **el armado de los cuerpos** (`armado.js`, ≈ 4 s): piezas que se topan, pegadas o apenas unidas. Deja en `capturas/mirar-*.png` solo
   lo marcado, con un aro, la silueta y el dibujo a 48 px. Marca dónde mirar, no decide: lo revisado y correcto se anota en `BIEN`.
 - `botones.js`: cada botón se puede tocar en 44 px (≈ 10 s).

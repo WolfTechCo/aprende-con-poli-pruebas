@@ -17,6 +17,13 @@ Leer antes de dibujar o cambiar un dibujo. Lo que ya no funcionó está en `poli
 - La misma cosa va del mismo color en la pregunta y en la respuesta, y lo que se compara, a escala.
 - **3D real:** solo donde el movimiento enseñe.
 
+## ¿2D o foto del 3D? (piloto del 28-12)
+- **Foto fija del 3D** (`foto3d.js`): dibujos nuevos en vista media o con volumen. Lo que ya está bien en 2D no se cambia.
+- **2D:** de lado, figuras planas, íconos y lo que cambia de color.
+- **3D en vivo:** solo premios o donde el movimiento enseñe.
+- **Pasos:** foto de referencia → aprobar la forma y el modelo **desde el ángulo en que se usará** → crítica de otro agente sin contexto, a ciegas → máximo dos rondas con el dueño.
+- **Mirar en la foto:** luces ovaladas y lejos de la boca (alargadas parecen bigotes), boca con borde, línea pareja y que combine con un dibujo 2D al lado.
+
 ## Antes de mostrarlo
 - `node docs/pruebas-pantallas/lamina-dibujos.js revisar` (ojos, cortes, piezas sueltas, bordes) y `mirar` (piezas que se topan o se ven pegadas).
 - **Mirarlo en grande, en silueta y a 48 px:** ¿se reconoce?, ¿se parece al objeto real?, ¿se ve natural y armónico?, ¿tapa un número o la cara? Eso no lo mide una herramienta, y lo que falle no lo debe encontrar el dueño.
