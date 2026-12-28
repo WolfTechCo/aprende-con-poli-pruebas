@@ -8,7 +8,7 @@
      3. Commit con todo lo pendiente, push al `main` de pruebas y espera a que GitHub termine de publicar.
      4. Anota la versión en poli-referencias/planes/AHORA.md, si ese repositorio está al lado.
    A producción no pasa nada: eso es a-produccion.js y un Pull Request que une el dueño. */
-const { execSync, spawnSync } = require('child_process');
+const { execSync, execFileSync, spawnSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const APP = path.join(__dirname, '..', '..');
 const args = process.argv.slice(2), opt = n => args.find(a => a.startsWith('--' + n));
@@ -40,7 +40,8 @@ const ponerVersion = (dir, n) => {
   // se calcula desde lo publicado, así correrlo de nuevo da la misma versión
   const n = +(sh('git show origin/main:sw.js').match(/const VERSION = 'v(\d+)'/) || [])[1] + 1;
   let ch = leer('CHANGELOG.md');
-  const cab = ch.match(/^## (\d+\.\d+\.\d+)[^\n]*/m);
+  // sin \r: en Windows las líneas terminan en \r\n y el «(archivos vNN)» quedaba en medio, lo que partía el título y marcaba todo el archivo como cambiado
+  const cab = ch.match(/^## (\d+\.\d+\.\d+)[^\r\n]*/m);
   if (!cab || cab[1] !== ver) alto(`La primera entrada de CHANGELOG.md es «${cab ? cab[0] : '—'}». Escribe arriba «## ${ver} — ${new Date().toISOString().slice(0, 10)}» con lo que cambia.`);
   ch = ch.replace(cab[0], cab[0].replace(/\s*\(archivos v\d+[^)]*\)/, '') + ` (archivos v${n})`); escribir('CHANGELOG.md', ch);
   ponerVersion(APP, n);
@@ -74,7 +75,8 @@ const ponerVersion = (dir, n) => {
     let estado = '';
     for (let i = 0; i < 40 && !/completed/.test(estado); i++) {
       await new Promise(r => setTimeout(r, 15000)); process.stdout.write('.');
-      try { estado = sh(`gh api "repos/${repo}/actions/runs?per_page=10" --jq '.workflow_runs[] | select(.head_sha=="${sha}") | .status + " " + (.conclusion // "")'`).split('\n')[0] || ''; } catch (e) { estado = 'sin acceso'; break; }
+      // sin pasar por la consola: la de Windows no entiende las comillas simples ni los «|» de --jq
+      try { estado = execFileSync('gh', ['api', `repos/${repo}/actions/runs?per_page=10`, '--jq', `.workflow_runs[] | select(.head_sha=="${sha}") | .status + " " + (.conclusion // "")`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim().split('\n')[0] || ''; } catch (e) { estado = 'sin acceso'; break; }
     }
     console.log(`\n  GitHub Pages: ${estado || 'no se vio terminar (revisar después)'}`);
   }
