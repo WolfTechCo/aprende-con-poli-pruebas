@@ -11,7 +11,7 @@ if (/^v\d/.test(ref)) { const h = String(git('log', '--format=%h', '--fixed-stri
 const CAPS = (process.argv[3] || '1,2,3,4,5,6').split(',').map(Number);
 (async () => {
   const vieja = fs.mkdtempSync(path.join(os.tmpdir(), 'poli-antes-')); execFileSync('tar', ['-x', '-C', vieja], { input: git('archive', ref, 'index.html', 'css', 'js', 'fonts', 'icons', 'manifest.webmanifest') });
-  const sirve = dir => new Promise(ok => { const s = http.createServer((q, r) => { const f = path.join(dir, path.normalize(decodeURIComponent(q.url.split('?')[0])).replace(/\/$/, '/index.html')); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TIPO[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); }).listen(0, '127.0.0.1', () => ok([s, `http://127.0.0.1:${s.address().port}/`])); });
+  const sirve = dir => new Promise(ok => { const s = http.createServer((q, r) => { const f = path.join(dir, path.normalize(decodeURIComponent(q.url.split('?')[0])).replace(/[\\/]$/, '/index.html')); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TIPO[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); }).listen(0, '127.0.0.1', () => ok([s, `http://127.0.0.1:${s.address().port}/`])); });
   const [[s1, u1], [s2, u2]] = await Promise.all([sirve(vieja), sirve(RAIZ)]), b = await chromium.launch(), t0 = Date.now();
   const abre = async (u, w, h) => { const p = await (await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' })).newPage(); p.on('pageerror', e => console.log('ERROR', u === u1 ? 'antes' : 'después', e.message));
     /* azar fijo: la misma semilla antes de cada pantalla; fecha fija */
