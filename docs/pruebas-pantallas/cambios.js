@@ -4,7 +4,7 @@
      node cambios.js v3.10.0 1,2        # contra una versión («vX.Y.Z» se busca en los commits), una rama o un commit; solo esos capítulos
    Dibuja las mismas pantallas y los mismos dibujos en las dos versiones, con el azar fijo y sin animaciones, y compara punto por punto.
    Deja capturas/cambios.jpg (pantallas: antes a la izquierda, después a la derecha) y capturas/cambios-dibujos.jpg, y la lista en la consola. */
-const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
+const { chromium } = require('./navegador'), { execFileSync } = require('child_process'), fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
 const RAIZ = path.join(__dirname, '..', '..'), OUT = path.join(__dirname, 'capturas'), git = (...a) => execFileSync('git', a, { cwd: RAIZ, maxBuffer: 1 << 28 }), TIPO = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/json' };
 let ref = process.argv[2] || 'origin/' + String(git('rev-parse', '--abbrev-ref', 'HEAD')).trim();
 if (/^v\d/.test(ref)) { const h = String(git('log', '--format=%h', '--fixed-strings', `--grep=${ref.slice(1)}:`, '-1')).trim(); if (!h) { console.log('No encontré la versión ' + ref); process.exit(1); } ref = h; }

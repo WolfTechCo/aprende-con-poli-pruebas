@@ -3,7 +3,7 @@
    Necesita el repositorio privado al lado (../poli-referencias), porque ahí están los modelos; sirve igual en el PC y en la nube.
    No toca la app: la foto se copia a mano cuando el dueño la aprueba (qué falta para publicarla: LEEME.md).
    Ángulo, luz, borde y tamaño están en un solo lugar (A), iguales para todos. Para probar otro: AJUSTES='{"giro":30}' node foto3d.js */
-const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('./navegador'), http = require('http'), fs = require('fs'), path = require('path');
 const RAIZ = [process.env.POLI_REFERENCIAS, path.join(__dirname, '../../../poli-referencias')].find(d => d && fs.existsSync(d)); if (!RAIZ) { console.log('Falta el repositorio poli-referencias al lado de este (o su ruta en POLI_REFERENCIAS).'); process.exit(1); }
 const MODELOS = path.join(RAIZ, 'planes/bloque-23-12/paginas'), CUALES = (process.argv[2] || 'bus,auto,busN').split(','), SAL = path.resolve(process.argv[3] || path.join(__dirname, 'capturas/fotos3d'));
 /* cambios a la cara y al letrero SOLO en la foto; el modelo 3D aprobado no se toca. Si el modelo cambia y un texto no calza, se detiene */

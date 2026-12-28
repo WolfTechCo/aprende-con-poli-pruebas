@@ -45,5 +45,6 @@ Al empezar: leer `poli-referencias/planes/AHORA.md` (se carga sola si ese reposi
 ## Probar y publicar
 - **Una sola orden:** `node docs/pruebas-pantallas/todo.js` para ir probando y `todo.js completo` para cerrar una entrega. El detalle de cada herramienta está en su `LEEME.md`.
 - **Antes de mostrar algo, la revisión a ojo** (`docs/revision-a-ojo.md`), porque las herramientas no ven si algo es lindo, natural o se entiende.
+- **Las pruebas no se escuchan,** en PC ni en celular (dueño, 28-12). Las herramientas usan `navegador.js`, que calla la voz. Si se abre la app en un navegador visible, silenciarla apenas cargue; y en lo que se le muestra al dueño, el sonido parte apagado y él lo enciende.
 - Cada error que se escape se vuelve regla de una herramienta. Mejorarlas, juntarlas o archivarlas para que la caja siga ordenada.
 - Publicar: `docs/como-publicar.md`. Lo «solo de pruebas» (`js/pruebas*.js`, `ayuda-revision/`, íconos con franja, nombre y prefijo `pruebas-poli-`) lo quita `a-produccion.js`, que se detiene si queda algo.

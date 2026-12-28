@@ -11,7 +11,7 @@
         (las lecciones se recorren en 6 pestañas a la vez: ≈ 25 s)
         node voz.js preguntas  → solo las preguntas (más rápido)
         node voz.js textos     → además guarda TODO lo que se escribe y se dice (sin repetidos) en capturas/textos.txt, para leerlo */
-const { chromium } = require('playwright');
+const { chromium } = require('./navegador');
 const MUESTRA = process.argv.includes('muestra'), SOLO_PREG = process.argv.includes('preguntas'), TEXTOS = process.argv.includes('textos');
 (async () => {
   await require('./servidor')(); // enciende solo el servidor local si no está andando

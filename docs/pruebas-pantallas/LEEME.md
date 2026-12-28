@@ -1,7 +1,7 @@
 # Pruebas de pantallas y preguntas (Playwright)
 
 Scripts para revisar la app en muchos tamaños de pantalla. No se cargan en la app. Usan un servidor local en el puerto 8766
-y `require('playwright')` (ya instalado en el ambiente de Claude Code). **El servidor se enciende solo** (`servidor.js`); si en
+y Playwright (ya instalado en el ambiente de Claude Code), siempre por medio de `navegador.js`, que deja las pruebas **sin sonido**. **El servidor se enciende solo** (`servidor.js`); si en
 el puerto ya hay uno de otra carpeta (por ejemplo, de la app de pruebas), la herramienta se detiene y avisa.
 
 ## Empezar por aquí: `todo.js`

@@ -1,6 +1,6 @@
 /* revision-ver.js <archivo>: muestra las notas del «modo revisión» (app de pruebas). Rearma cada pantalla con su tamaño real, pone el aro donde tocó el dueño
    y deja capturas/revision-N.png con el texto en la consola. Cada nota resuelta se vuelve regla de una herramienta o punto de la lista de revisión */
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), OUT = path.join(__dirname, 'capturas');
+const { chromium } = require('./navegador'), fs = require('fs'), path = require('path'), OUT = path.join(__dirname, 'capturas');
 (async () => { const L = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')).notas; await require('./servidor')(); fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch();
   await Promise.all(L.map(async (n, i) => { /* javaScriptEnabled: false → lo guardado se mira, no se ejecuta */
     const c = await b.newContext({ viewport: { width: Math.round(n.w), height: Math.round(n.h) }, deviceScaleFactor: 1.5, javaScriptEnabled: false }), p = await c.newPage(); await p.route('**/__nota', r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: `<!doctype html><html lang="es"><link rel="stylesheet" href="/css/style.css"><style>*{animation:none!important;transition:none!important}</style><body class="${String(n.cuerpo).replace(/[^\w -]/g, '')}">${n.html}<i style="position:fixed;z-index:99999;left:${+n.x}px;top:${+n.y}px;width:54px;height:54px;margin:-27px;box-sizing:border-box;border:4px solid #ff0050;border-radius:50%;box-shadow:0 0 0 3px #fff"></i></body></html>` }));

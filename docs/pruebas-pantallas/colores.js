@@ -4,7 +4,7 @@
         node colores.js autoprueba   → sortea los colores a propósito: debe decir FALLA (comprueba que la herramienta ve el error)
    Cómo sabe qué es cada cosa: marca cada dibujo de las colecciones (capítulo 5, cm y m, peso, objetos largos) con su nombre y su color.
    FALLA: la cosa sale arriba de un solo color y en la tarjeta de otro. Los grupos surtidos (autos de varios colores) no cuentan. */
-const { chromium } = require('playwright');
+const { chromium } = require('./navegador');
 (async () => {
   await require('./servidor')();
   const b = await chromium.launch(), p = await b.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));

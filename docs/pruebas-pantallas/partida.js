@@ -2,7 +2,7 @@
    lo ganado no se pierda al llegar el capítulo. Uso (servidor local en 8766): node partida.js [capítulo]   (5 por defecto; 1 a 6, o «todos»)
    Responde también las preguntas que se tocan en el dibujo (calendario y meses del capítulo 6) y arma las rondas de
    «Arma el patrón» y «Arma la secuencia» (capítulo 4). */
-const { chromium } = require('playwright'), fs = require('fs');
+const { chromium } = require('./navegador'), fs = require('fs');
 const N = +(process.argv[2] || 5);
 /* todos: los 6 capítulos, de a dos a la vez (≈ 4 min), con un resumen por capítulo */
 if (process.argv[2] === 'todos') { const { spawn } = require('child_process'), cola = [1, 2, 3, 4, 5, 6]; let mal = 0;

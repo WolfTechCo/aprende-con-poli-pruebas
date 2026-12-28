@@ -9,7 +9,7 @@
    Avisos: preguntas que usan poco alto, respuestas mucho más grandes que el dibujo (o al revés) y pantallas que
      empeoraron respecto de la pasada anterior (capturas/ultima.json).
    Deja capturas en ./capturas/<tamaño>/ y una lámina por tamaño (capturas/lamina-<tamaño>.jpg) para mirarlas de una vez. */
-const { chromium } = require('playwright');
+const { chromium } = require('./navegador');
 const fs = require('fs'), os = require('os'), path = require('path');
 const { metric } = require('./metrica');
 

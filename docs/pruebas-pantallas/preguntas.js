@@ -1,4 +1,4 @@
-const { chromium } = require('playwright');
+const { chromium } = require('./navegador');
 (async () => {
   await require('./servidor')(); // enciende solo el servidor local si no está andando
   const b = await chromium.launch(), p = await b.newPage(); const errs = [];

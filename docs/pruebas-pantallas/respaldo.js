@@ -3,7 +3,7 @@
    lo carga en el celular, revisa qué queda (agregar, actualizar, quedarse con los dos con otro nombre, máximo 6) y deshace.
    Saca capturas de cada paso en celular de pie, tablet de pie y PC.
    Uso (servidor en 8766): node respaldo.js [carpeta] */
-const { chromium } = require('playwright');
+const { chromium } = require('./navegador');
 const path = require('path');
 const OUT = process.argv[2] || path.join(__dirname, 'propuesta-respaldo');
 require('fs').mkdirSync(OUT, { recursive: true });

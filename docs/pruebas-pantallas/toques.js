@@ -2,7 +2,7 @@
    Juega preguntas en celular (toques reales de dedo) y, apenas acierta, toca la pantalla justo donde aparecerá una
    respuesta de la pregunta siguiente: (a) un toque corto, (b) dedo apoyado 0,6 s, (c) dos toques rápidos.
    Pasa si la pregunta nueva queda sin marcar en los tres casos. Uso: node toques.js [capítulo]   (5 por defecto) */
-const { chromium } = require('playwright');
+const { chromium } = require('./navegador');
 const N = +(process.argv[2] || 5);
 (async () => {
   await require('./servidor')();

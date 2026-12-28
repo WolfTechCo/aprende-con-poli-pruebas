@@ -2,7 +2,7 @@
    Uso: node lamina-dibujos.js revisar  (busca errores solo, ≈ 15 s)  ·  node lamina-dibujos.js [grupo|todo]   (grupos: medir, cosas, reloj, real1, real2, fichas, cosas5, grupos5, peso, largos, poli, islas)  →  capturas/dibujos-<grupo>.png
    Mirar cada uno: ¿se reconoce al tiro?, ¿proporciones reales?, ¿piezas sueltas o encimadas?, ¿algo tapa números o la cara?,
    ¿se corta?, ¿la línea mide justo la cosa? */
-const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), OUT = path.join(__dirname, 'capturas');
+const { chromium } = require('./navegador'), path = require('path'), fs = require('fs'), OUT = path.join(__dirname, 'capturas');
 const G = {
   medir: `['puerta','cama','pizarra','arbol','bus','lapiz','cuchara','zapato','platano','cuaderno','goma'].map(k=>[k,MO.cota(k)]).concat([['al acertar',MO.cota('puerta','2 m|= 200 cm')]])`,
   cosas: `Object.keys(MO.NAME).map(k=>[k,MO.one(k)]).concat([['huincha',MO.huinchaPuerta()],['medidor',MO.medidor()]])`,

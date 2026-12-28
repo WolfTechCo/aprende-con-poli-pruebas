@@ -7,7 +7,7 @@
    - el respaldo (exportar e importar) conserva save.isles y save.chalN.
    Correr antes de publicar cualquier versión que agregue, renombre, una o elimine islas (ver «Publicar una versión» en CLAUDE.md).
    Si se renombra o une una isla, agregar su nombre antiguo en ANTES con el paso de MIGRATIONS ya escrito. */
-const { chromium } = require('playwright');
+const { chromium } = require('./navegador');
 (async () => {
   await require('./servidor')(); // enciende solo el servidor local si no está andando
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 820, height: 1180 } }), out = [], err = [];

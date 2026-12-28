@@ -3,7 +3,7 @@
      alto      abre el Repaso muchas veces en celulares bajos y avisa si algo se pasa de la pantalla (veces: 12, ≈ 1 min)
      capturas  una pregunta de cada capítulo con escenario, para mirar el diseño → capturas/repaso-lamina.jpg
      temas     «Elegir temas del Repaso» en Mi avance: candado, encender y apagar, todos, ninguno, pestañas y volver */
-const { chromium } = require('playwright'), MODO = /^\d*$/.test(process.argv[2] || '') ? 'alto' : process.argv.splice(2, 1)[0];
+const { chromium } = require('./navegador'), MODO = /^\d*$/.test(process.argv[2] || '') ? 'alto' : process.argv.splice(2, 1)[0];
 if (MODO === 'alto') {
 const { metric } = require('./metrica');
 const VECES = +(process.argv[2] || 12), DEV = { bajoH1: [667, 375], bajoH2: [740, 360], bajoV: [360, 640], celH: [844, 390] };
