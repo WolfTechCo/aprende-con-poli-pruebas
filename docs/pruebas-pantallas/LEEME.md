@@ -66,6 +66,7 @@ node voz.js                             # lo que la voz leería mal + reglas de 
 - `vistas.js [app]`: calcula el auto y el bus en vista media desde un cuerpo 3D (ruedas, parachoques, parabrisas y espejos con la misma perspectiva). Con `app` lo escribe al final de `js/objetos.js`. Para otro vehículo u otro ángulo, se agrega ahí; no se retoca a mano.
 - `foto3d.js [modelos] [carpeta]`: saca la foto fija de un modelo 3D, con el borde fino de la regla (≈ 8 s). Lee los modelos y el dibujante de `poli-referencias` (`paginas/vehiculos`) y deja las fotos en `capturas/fotos3d`; no toca la app.
   **Falta para publicar una foto:** (1) copiarla a `img/` de la app; (2) sumarla a `FILES` de `sw.js`, para que funcione sin internet; (3) agregar `img` a lo que copia `a-produccion.js`, que hoy solo lleva `js`, `css` y `fonts`; (4) probar sin conexión.
+- `huecos.js [modelos]`: gira cada vehículo 3D la vuelta completa y mide si el foco pasa sobre el hueco de la rueda (≈ 20 s). Correrlo al tocar un modelo.
 - `lamina-dibujos.js mirar [grupo]`: **el armado de los cuerpos** (`armado.js`, ≈ 4 s): piezas que se topan, pegadas o apenas unidas. Deja en `capturas/mirar-*.png` solo
   lo marcado, con un aro, la silueta y el dibujo a 48 px. Marca dónde mirar, no decide: lo revisado y correcto se anota en `BIEN`.
 - `botones.js`: cada botón se puede tocar en 44 px (≈ 10 s).

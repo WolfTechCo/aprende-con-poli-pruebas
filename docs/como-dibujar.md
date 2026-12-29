@@ -31,6 +31,7 @@ Leer antes de dibujar o cambiar un dibujo. Lo que ya no funcionó está en `poli
 - **Ojos:** casi negros, con brillos blancos grandes, y derechos aunque el parabrisas vaya inclinado.
 - **Ruedas:** goma con grosor, aro gris y llanta clara; con tapa en los clásicos y con pernos en los modernos.
 - **Puertas:** líneas sutiles y manilla. **Vidrios:** borde y un reflejo. **Espejos:** contorno cerrado.
+- **Ruedas libres:** ninguna pieza pasa sobre el hueco de la rueda ni se sale de la carrocería. Se comprueba **girando el modelo**, no solo de frente (`huecos.js`).
 
 Lo que ya está bien no se rehace; otros tipos se agregan cuando toque dibujarlos.
 
