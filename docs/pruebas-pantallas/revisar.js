@@ -21,7 +21,8 @@ const [modo = 'rapido', capsArg = '5', tamArg] = process.argv.slice(2).filter(a 
 const SIZES = tamArg ? tamArg.split(',') : MODOS[modo] || modo.split(',');
 const CAPS = capsArg === 'todos' ? ['general', 1, 2, 3, 4, 5, 6] : capsArg.split(',').map(x => x === 'general' ? x : +x);
 // cada tamaño y capítulo va en su propia pestaña; casi todo el tiempo es esperar a la app, por eso van 2 por procesador
-const PARALELO = Math.max(1, Math.min(SIZES.length * CAPS.length, os.cpus().length * 2, 8));
+// en Windows es el PC del dueño, que trabaja mientras tanto: 3 a la vez (medido el 28-12: con 8 el procesador llegaba al tope)
+const PARALELO = Math.max(1, Math.min(SIZES.length * CAPS.length, os.cpus().length * 2, process.platform === 'win32' ? 3 : 8));
 // pantallas donde se permite deslizar (CLAUDE.md): el mapa en celular, el Rincón de adultos y las novedades
 const DESLIZA = n => /^mapa|^adultos|^novedades/.test(n);
 

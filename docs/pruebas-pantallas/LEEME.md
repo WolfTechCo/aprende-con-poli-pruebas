@@ -6,7 +6,7 @@ el puerto ya hay uno de otra carpeta (por ejemplo, de la app de pruebas), la her
 
 ## Empezar por aquí: `todo.js`
 `node todo.js` corre a la vez lo del día a día (≈ 2 min) y dice PASA o NO PASA; `node todo.js completo`, todo para cerrar una entrega; `node todo.js cambio`, solo lo que toca
-según los archivos cambiados. ✅ bien · 👀 mirar · ✋ falla. Una herramienta que se cae cuenta como falla. Lo que no se mide: `docs/revision-a-ojo.md`.
+según los archivos cambiados. En Windows abre menos navegadores a la vez y con prioridad baja, para no poner lento el PC del dueño: el completo demora ≈ 11 min en vez de 6, con las mismas revisiones (medido el 28-12: procesador en 29 % en promedio en vez de 56 %, y al tope el 2 % del tiempo en vez del 16 %). ✅ bien · 👀 mirar · ✋ falla. Una herramienta que se cae cuenta como falla. Lo que no se mide: `docs/revision-a-ojo.md`.
 
 ## Publicar
 `publicar.js` publica en pruebas y `a-produccion.js` arma la app de las familias sin nada de pruebas. Paso a paso en `docs/como-publicar.md`.
@@ -64,8 +64,8 @@ node voz.js                             # lo que la voz leería mal + reglas de 
 - Las carpetas `capturas` y `propuesta` no se suben (están en `.gitignore`).
 
 - `vistas.js [app]`: calcula el auto y el bus en vista media desde un cuerpo 3D (ruedas, parachoques, parabrisas y espejos con la misma perspectiva). Con `app` lo escribe al final de `js/objetos.js`. Para otro vehículo u otro ángulo, se agrega ahí; no se retoca a mano.
-- `foto3d.js [modelos] [carpeta]`: saca la foto fija de un modelo 3D, con el borde fino de la regla (≈ 8 s). Lee los modelos y el dibujante de `poli-referencias` (`paginas/vehiculos`) y deja las fotos en `capturas/fotos3d`; no toca la app.
-  **Falta para publicar una foto:** (1) copiarla a `img/` de la app; (2) sumarla a `FILES` de `sw.js`, para que funcione sin internet; (3) agregar `img` a lo que copia `a-produccion.js`, que hoy solo lleva `js`, `css` y `fonts`; (4) probar sin conexión.
+- `foto3d.js [modelos] [carpeta]`: saca la foto fija de un modelo 3D, con el borde fino de la regla (≈ 8 s). Lee los modelos y el dibujante de `poli-referencias` (`modelos/vehiculos`) y deja las fotos en `capturas/fotos3d`; no toca la app.
+  **Falta para publicar una foto:** (1) copiarla a `img/` de la app; (2) sumarla a `FILES` de `sw.js`, para que funcione sin internet; (3) agregar `img` a lo que copia `a-produccion.js`, que hoy solo lleva `js`, `css` y `fonts`; (4) probar sin conexión; (5) medir en la app el tamaño más grande en que sale (ancho en pantalla × densidad), en PC, notebook y tablet: la foto debe tener más puntos que eso.
 - `huecos.js [modelos]`: gira cada vehículo 3D la vuelta completa y mide si el foco pasa sobre el hueco de la rueda (≈ 20 s). Correrlo al tocar un modelo.
 - `lamina-dibujos.js mirar [grupo]`: **el armado de los cuerpos** (`armado.js`, ≈ 4 s): piezas que se topan, pegadas o apenas unidas. Deja en `capturas/mirar-*.png` solo
   lo marcado, con un aro, la silueta y el dibujo a 48 px. Marca dónde mirar, no decide: lo revisado y correcto se anota en `BIEN`.

@@ -1,9 +1,9 @@
 /* Regla (dueño, 28-12): ninguna pieza pasa sobre el hueco de la rueda ni se sale de la carrocería, y se comprueba girando el modelo.
-   Uso: node huecos.js [modelos]    sin nada: los cuatro (≈ 20 s). Lee los modelos de poli-referencias (paginas/vehiculos).
+   Uso: node huecos.js [modelos]    sin nada: los cuatro (≈ 20 s). Lee los modelos de poli-referencias (modelos/vehiculos).
    «alHueco» es la distancia del foco al hueco, en unidades del modelo (el auto mide 3,3 de largo): si es negativa, el foco entra en el hueco y NO PASA. Con menos de 0,05 avisa: casi no queda carrocería entre los dos.
    Además da la vuelta completa cada 5° y anota en qué ángulos el foco asoma de la silueta («fuera») o se cruza con el hueco («tapa»). Ahí el aro de los clásicos asoma a propósito, porque tiene relieve: se mira a ojo */
-const { chromium } = require('./navegador'), http = require('http'), fs = require('fs'), path = require('path'), D = path.join(process.env.POLI_REFERENCIAS || path.join(__dirname, '../../../poli-referencias'), 'planes/bloque-23-12/paginas'), [cual = 'auto,bus,busN,autoN'] = process.argv.slice(2);
-const H = `<!doctype html><script type="module">import * as T from '/modernos/three.module.min.js'; import { NUEVOS } from '/vehiculos/vehiculos3d.js'; import { montar } from '/vehiculos/escena.js';
+const { chromium } = require('./navegador'), http = require('http'), fs = require('fs'), path = require('path'), D = path.join(process.env.POLI_REFERENCIAS || path.join(__dirname, '../../../poli-referencias'), 'modelos/vehiculos'), [cual = 'auto,bus,busN,autoN'] = process.argv.slice(2);
+const H = `<!doctype html><script type="module">import * as T from '/three.module.min.js'; import { NUEVOS } from '/vehiculos3d.js'; import { montar } from '/escena.js';
 const R = new T.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }), N = 500; R.setSize(N, N, false); const HU = { auto: [[.92, -.92], .36, .45], bus: [[1, -1], .37, .47], busN: [[1, -1.06], .41, .49], autoN: [[1.02, -1], .44, .465] };
 window.mide = k => { const m = NUEVOS[k](), { S, cam, g } = montar(R, m); S.background = null; const L = [], focos = [];
   m.children.forEach(o => { let f = 0; o.traverse(c => { if (c.isMesh && c.geometry.type === 'TorusGeometry' && !o.userData.rueda && o.children.length > 1) f = 1; }); if (o.isMesh && o.material.map && o.material.transparent) f = 1; if (f) focos.push(o); });

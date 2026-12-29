@@ -12,7 +12,7 @@ Leer antes de dibujar o cambiar un dibujo. Lo que ya no funcionó está en `poli
 - **Se reconoce al tiro,** porque el niño no debe adivinar qué es: nada de formas genéricas con cara. Cada línea tiene un porqué.
 - **Caras:** los animales siempre; los objetos, si tiene un lugar natural, se alcanza a ver en celular y aporta. Lo que cobra vida es amistoso: ojos grandes y tranquilos y sonrisa simple, sin dientes ni cejas de enojo.
 - **Vistas:** media (tres cuartos) para casi todo, de lado lo que se mide, de frente las figuras planas. Animales de lado, un solo ojo; con pico no va boca; alas y brazos nacen del cuerpo.
-- **Vehículos:** ojos en el parabrisas y las ruedas en el mismo piso. En vista media se calculan con `vistas.js`. De lado, la cara va en el tercio de adelante, con los dos ojos (el lejano al 70 %) y la boca en la parrilla.
+- **Vehículos:** ojos en el parabrisas y las ruedas en el mismo piso. En vista media, el diseño final está en `modelos/vehiculos/` (`poli-referencias`). De lado, la cara va en el tercio de adelante, con los dos ojos (el lejano al 70 %) y la boca en la parrilla.
 - **Se muestra solo lo que se pregunta.** Al medir, va esa cosa sola con una línea punteada (`MO.cota`): la niña y el metro al lado eran tres medidas para una sola pregunta.
 - La misma cosa va del mismo color en la pregunta y en la respuesta, y lo que se compara, a escala.
 - **3D real:** solo donde el movimiento enseñe.
@@ -33,13 +33,14 @@ Leer antes de dibujar o cambiar un dibujo. Lo que ya no funcionó está en `poli
 - **Puertas:** líneas sutiles y manilla. **Vidrios:** borde y un reflejo. **Espejos:** contorno cerrado.
 - **Ruedas libres:** ninguna pieza pasa sobre el hueco de la rueda ni se sale de la carrocería. Se comprueba **girando el modelo**, no solo de frente (`huecos.js`).
 
-Lo que ya está bien no se rehace; otros tipos se agregan cuando toque dibujarlos.
+**Hay un solo diseño final de cada vehículo:** `modelos/vehiculos/` de `poli-referencias`. Lo que ya está bien no se rehace; otros tipos se agregan cuando toque dibujarlos.
 
 ## ¿2D o foto del 3D? (piloto del 28-12)
 - **Foto fija del 3D** (`foto3d.js`): dibujos nuevos en vista media o con volumen. Lo que ya está bien en 2D no se cambia.
 - **2D:** de lado, figuras planas, íconos y lo que cambia de color.
 - **3D en vivo:** solo premios o donde el movimiento enseñe.
 - **Pasos:** foto de referencia → aprobar la forma y el modelo **desde el ángulo en que se usará** → crítica de otro agente sin contexto, a ciegas → máximo dos rondas con el dueño.
+- **Nitidez:** la foto tiene más puntos que el tamaño más grande en que sale, contando las pantallas de alta resolución. Hoy ese máximo es 642 y las fotos son de 800. Se mira también a ese tamaño, no solo en celular.
 - **Mirar en la foto:** luces lejos de la boca (si se acercan, parecen bigotes), boca con borde, línea pareja y que combine con un dibujo 2D al lado.
 
 ## Antes de mostrarlo
