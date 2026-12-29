@@ -63,7 +63,7 @@ node voz.js                             # lo que la voz leería mal + reglas de 
   números de 1 a 100 y que no aparezca la multiplicación dada vuelta como respuesta incorrecta (capítulo 5).
 - Las carpetas `capturas` y `propuesta` no se suben (están en `.gitignore`).
 
-- `vistas.js [app]`: calcula el auto y el bus en vista media desde un cuerpo 3D (ruedas, parachoques, parabrisas y espejos con la misma perspectiva). Con `app` lo escribe al final de `js/objetos.js`. Para otro vehículo u otro ángulo, se agrega ahí; no se retoca a mano.
+- `vistas.js [app]`: calcula el auto y el bus en vista media desde un cuerpo 3D (ruedas, parachoques, parabrisas y espejos con la misma perspectiva). Con `app` lo escribe al final de `js/objetos.js`. Vale hasta que entren las fotos: el diseño final está en `modelos/vehiculos/` de `poli-referencias`, y lo nuevo parte de ahí.
 - `foto3d.js [modelos] [carpeta]`: saca la foto fija de un modelo 3D, con el borde fino de la regla (≈ 8 s). Lee los modelos y el dibujante de `poli-referencias` (`modelos/vehiculos`) y deja las fotos en `capturas/fotos3d`; no toca la app.
   **Falta para publicar una foto:** (1) copiarla a `img/` de la app; (2) sumarla a `FILES` de `sw.js`, para que funcione sin internet; (3) agregar `img` a lo que copia `a-produccion.js`, que hoy solo lleva `js`, `css` y `fonts`; (4) probar sin conexión; (5) medir en la app el tamaño más grande en que sale (ancho en pantalla × densidad), en PC, notebook y tablet: la foto debe tener más puntos que eso.
 - `huecos.js [modelos]`: gira cada vehículo 3D la vuelta completa y mide si el foco pasa sobre el hueco de la rueda (≈ 20 s). Correrlo al tocar un modelo.

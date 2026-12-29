@@ -8,12 +8,12 @@ App web estática (HTML, CSS y JS puro, sin build) de matemática para educació
 | `aprende-con-poli` (público) | Solo la app que usan las familias | Pull Request que pide o une el dueño |
 | `poli-referencias` (privado) | Información: en qué estamos, pendientes, decisiones y libros | Su rama y `main` |
 
-Al empezar: leer `poli-referencias/planes/AHORA.md` (se carga sola si ese repositorio está conectado; si no, conectarlo) y la decisión del tema en `planes/decisiones/`. Antes de tocar algo, `git pull` en los tres: puede haber otro chat trabajando.
+Al empezar: leer `poli-referencias/planes/AHORA.md` (se carga sola si ese repositorio está conectado; si no, conectarlo) y la decisión del tema en `planes/decisiones/`. **Un solo lugar escribe a la vez, nube o PC:** antes de tocar algo, `git pull` en los tres; al cerrar, subir todo y actualizar `AHORA.md`.
 
 ## Con el dueño
 - Explicar en simple y en español de Chile. Citarlo textual; lo que encuentran las herramientas se dice aparte.
-- **Primero bocetos con capturas** (2 o 3 opciones y una recomendada) en dibujos nuevos, diseño o lo que toque todos los capítulos; después se construye. Lo que no necesita decisión se avanza solo.
-- Juntar las decisiones en pocas páginas con botones. Si ya vio algo, mostrar «Antes» y «Ahora».
+- **Primero bocetos con capturas** (2 o 3 opciones y una recomendada) en dibujos nuevos (cuáles sí y cuáles avanzan solos: `docs/como-dibujar.md`), diseño o lo que toque todos los capítulos; después se construye. Lo que no necesita decisión se avanza solo.
+- **Páginas con botones, solo para juntar varias decisiones.** Las rondas de diseño se muestran en el panel, o como imagen en el chat si estamos en la nube. Si ya vio algo, mostrar «Antes» y «Ahora».
 - Revisa él solo: lo que le llega ya pasó por las herramientas y por una revisión a ojo.
 - Al empezar una etapa, avisar qué modelo conviene.
 
@@ -48,5 +48,5 @@ Al empezar: leer `poli-referencias/planes/AHORA.md` (se carga sola si ese reposi
 - **Las pruebas no se escuchan,** en PC ni en celular (dueño, 28-12). Las herramientas usan `navegador.js`, que calla la voz. Si se abre la app en un navegador visible, silenciarla apenas cargue; y en lo que se le muestra al dueño, el sonido parte apagado y él lo enciende.
 - **Agentes:** para mirar partes separadas a la vez, como un agente por capítulo en la revisión completa, y para criticar un dibujo a ciegas. Solo miran y anotan; los cambios los hace uno solo, porque si varios tocan los mismos archivos se pisan. No sirven para correr `todo.js`, que ya va en paralelo.
 - **Revisión externa:** un chat nuevo, sin el historial, mira el trabajo y cuestiona también el método. Se propone en tres momentos: algo lleva más de dos rondas sin salir, antes de pasar una versión grande a las familias, y antes de partir algo grande. Solo lectura; el texto para pedirla está en `docs/revision-externa.md`.
-- Cada error que se escape se vuelve regla de una herramienta. Mejorarlas, juntarlas o archivarlas para que la caja siga ordenada.
+- **Herramienta nueva, solo si el mismo error se escapó dos veces y se puede medir.** La primera vez se anota en `docs/revision-a-ojo.md` o se suma a una que ya existe. Mejorarlas, juntarlas o archivarlas para que la caja siga ordenada.
 - Publicar: `docs/como-publicar.md`. Lo «solo de pruebas» (`js/pruebas*.js`, `ayuda-revision/`, íconos con franja, nombre y prefijo `pruebas-poli-`) lo quita `a-produccion.js`, que se detiene si queda algo.

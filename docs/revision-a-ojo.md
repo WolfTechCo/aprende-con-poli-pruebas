@@ -30,4 +30,4 @@ Se hace después de `todo.js` y antes de mostrarle algo al dueño. Cada punto sa
 - [ ] ¿Cada punto tiene una recomendación y su porqué? ¿Todo tema tiene fuente?
 - [ ] ¿Se puede responder desde el celular?
 
-*Cuando él encuentre algo nuevo: si se puede medir, va a una herramienta; si no, se agrega aquí.*
+*Cuando él encuentre algo nuevo, se agrega aquí o a una herramienta que ya existe. Una herramienta nueva, solo si se escapó dos veces y se puede medir.*

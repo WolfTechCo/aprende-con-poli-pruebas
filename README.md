@@ -9,7 +9,7 @@
 App educativa gratuita para niños de educación básica, guiada por Poli: aprende jugando paso a paso, con ejercicios
 distintos cada vez, repaso diario, premios y un rincón para adultos. Sin cuentas ni publicidad: el progreso se queda en el dispositivo.
 
-**App:** https://wolftechco.github.io/aprende-con-poli/ · Versión actual: **3.1.0** (ver `CHANGELOG.md`)
+**App:** https://wolftechco.github.io/aprende-con-poli/ · La versión de pruebas es la primera de `CHANGELOG.md`
 
 ## Matemáticas · Mundo de Formas y Números (2° básico)
 1. **Polígonos:** qué es un polígono, lados y vértices; triángulo, cuadrado, rectángulo, pentágono, hexágono y octágono.
@@ -31,7 +31,7 @@ distintos cada vez, repaso diario, premios y un rincón para adultos. Sin cuenta
    la tabla del 2 con «parte y suma» y las tablas del 5 y del 10. Lección y 2 juegos por isla, y Gran Desafío.
 
 6. **Medición:** el calendario (días, semanas, meses y fechas), el reloj de agujas y el digital (en punto, y media, AM y PM), cuánto tiempo
-   pasa, medir con clips y otros objetos, y la regla en centímetros y metros. Seis islas con lección y 2 juegos, y Gran Desafío.
+   pasa, medir con clips y otros objetos, la regla en centímetros y metros, y el peso en kilos. Siete islas con lección y 2 juegos, y Gran Desafío.
 
 Cada capítulo empieza con una lección de inicio, sus islas tienen lección y juegos, y termina con un **Gran Desafío**.
 Los ejercicios se generan al azar: cada vez que se entra a una sección son distintos y no se repiten en la misma sesión.
@@ -71,7 +71,8 @@ intentos). Es sobrio y sin Poli. En tablet y notebook, las secciones van a la iz
 - **Avance de todos:** cómo va cada niño o niña, todos juntos.
 - **Novedades:** lo nuevo de cada versión (también aparece una vez, solo, al actualizar).
 - **Respaldo:** guarda a todos los jugadores juntos en un archivo (`poli-progreso-NOMBRE-AAAA-MM-DD.json`, o `-familia-` si
-  hay varios) y lo puede cargar. Ojo: cargar un respaldo **reemplaza** a los jugadores del dispositivo.
+  hay varios) y lo puede cargar. **Cargar no borra a nadie:** los jugadores nuevos se agregan y, si hay uno con el mismo nombre, se
+  comparan y se elige cuál queda, o los dos. Se puede deshacer.
 - **Instalar la app** y **Recorridos**.
 - **Ayúdanos a mejorar:** de 0,5 a 5 estrellas y un comentario; arma un reporte anónimo (sin nombres) que el adulto ve completo
   y comparte con «Copiar» o «Guardar archivo». Nada sale solo.
