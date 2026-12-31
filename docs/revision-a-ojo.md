@@ -11,6 +11,12 @@ Se hace después de `todo.js` y antes de mostrarle algo al dueño. Cada punto sa
 - [ ] ¿Lo nuevo parece de la misma app que lo que tiene al lado? (los íconos que no iban con el fondo del mapa)
 - [ ] ¿Un botón parece deshabilitado o apagado sin estarlo?
 
+## Un botón que baja, avanza o envía (celular chico, mediano y acostado; tablet; PC)
+- [ ] ¿**Hace lo que dice** cada vez que se toca, también la segunda? («Terminar» solo bajaba y después no hacía nada; en PC no se notaba)
+- [ ] ¿El botón que sigue **se ve entero**, o lo tapa una barra fija? («Enviar mi opinión» quedaba detrás)
+- [ ] Si aparece una pregunta nueva al responder, ¿se nota que está más abajo? (la edad)
+- [ ] ¿Se probó como persona nueva: **respondiendo poco**, subiendo, bajando y volviendo después de enviar? ¿Y en la versión publicada, con un celular de verdad?
+
 ## Un dibujo (grande, en silueta y a 48 px: `lamina-dibujos.js mirar <grupo>`)
 - [ ] ¿Se reconoce al tiro? ¿**Se parece al objeto real**? Buscar uno de verdad si hay duda.
 - [ ] ¿Las partes **nacen** del cuerpo o parecen pegadas? (retrovisores, alas, parachoques)
