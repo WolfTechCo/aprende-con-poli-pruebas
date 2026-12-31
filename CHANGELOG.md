@@ -6,7 +6,7 @@ Lo que ven los apoderados dentro de la app está en `js/novedades.js` (*Novedade
 Formato de versión **X.Y.Z**: X = cambio grande (nueva materia o rediseño) · Y = capítulo o función nueva · Z = ajustes y arreglos.
 La versión de los archivos (`?v=` en `index.html` y `VERSION` en `sw.js`) es un número interno aparte.
 
-## 3.18.1 — 2026-12-31
+## 3.18.1 — 2026-12-31 (archivos v112)
 - **El progreso no se pierde:** si lo guardado se daña, la app vuelve a la última copia buena y lo dice en el Rincón de adultos; con dos pestañas abiertas se junta lo que ganó cada una. Además pide al navegador que no borre lo guardado.
 - **La respuesta correcta ya no se adivina por su lugar:** en las preguntas con números era casi siempre la del medio (en la regla, siempre). Ahora cae por igual, y `preguntas.js` lo revisa.
 - **Movimiento:** el confeti y los cuerpos 3D van por tiempo, no por cuadro, así que duran lo mismo en cualquier pantalla. Pausas más largas entre una cosa y la siguiente, y movimientos más lentos al equivocarse.
