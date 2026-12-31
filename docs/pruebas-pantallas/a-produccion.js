@@ -10,11 +10,11 @@ const armar = dir => {
   const mal = [], F = git(PRU, 'ls-files').split('\n').filter(ES_APP);
   for (const f of F) { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.copyFileSync(path.join(PRU, f), path.join(dir, f)); }
   const cambia = (f, L) => { let s = fs.readFileSync(path.join(dir, f), 'utf8'); for (const [a, b] of L) { if (!(a instanceof RegExp ? a.test(s) : s.includes(a))) mal.push(`${f}: no encontré «${a}» para quitarlo`); s = s.replace(a, b); } fs.writeFileSync(path.join(dir, f), s); };
-  cambia('index.html', [['content="Poli pruebas"', 'content="Aprende con Poli"'], [/<script src="js\/pruebas-clave\.js[^\n]*\n/, ''], [/<script src="js\/pruebas\.js[^\n]*\n/, ''], [/<script src="js\/pruebas-revision\.js[^\n]*\n/, '']]);
+  cambia('index.html', [[/<!-- pilotos -->[^]*?<!-- \/pilotos -->\r?\n/g, ''], ['content="Poli pruebas"', 'content="Aprende con Poli"'], [/<script src="js\/pruebas-clave\.js[^\n]*\n/, ''], [/<script src="js\/pruebas\.js[^\n]*\n/, ''], [/<script src="js\/pruebas-revision\.js[^\n]*\n/, '']]);
   cambia('sw.js', [["const CACHE = 'pruebas-poli-' + VERSION", "const CACHE = 'poli-' + VERSION"], ['`./js/pruebas-clave.js?v=${VERSION.slice(1)}`, ', ''], [/ `\.\/js\/pruebas\.js[^\n]*\n/, '\n'], ["k.startsWith('pruebas-poli-')", '/^poli-v\\d+$/.test(k)']]);
   /* control: nada de pruebas, todo lo que pide index y sw existe, una sola versión y JS sin errores */
   const leer = f => fs.readFileSync(path.join(dir, f), 'utf8'), ix = leer('index.html'), sw = leer('sw.js');
-  for (const f of F) { const s = /\.(js|html|css)$/.test(f) ? leer(f) : ''; if (/js\/pruebas|ayuda-revision|pruebasTag|POLI_KEY *=|poli-revision/.test(s)) mal.push(`${f}: queda algo solo de pruebas`); if (f.endsWith('.js') && spawnSync('node', ['--check', path.join(dir, f)]).status) mal.push(`${f}: error de JavaScript`); }
+  for (const f of F) { const s = /\.(js|html|css)$/.test(f) ? leer(f) : ''; if (/pilotos\/|js\/pruebas|ayuda-revision|pruebasTag|POLI_KEY *=|poli-revision/.test(s)) mal.push(`${f}: queda algo solo de pruebas`); if (f.endsWith('.js') && spawnSync('node', ['--check', path.join(dir, f)]).status) mal.push(`${f}: error de JavaScript`); }
   if (/pruebas-poli-' *\+/.test(sw) || /🧪|Poli pruebas/.test(ix)) mal.push('queda el nombre de pruebas en index.html o sw.js');
   const pide = [...ix.matchAll(/(?:src|href)="((?:js|css)\/[^"?]+)/g), ...sw.matchAll(/[`']\.\/((?:js|css|fonts)\/[^`'?]+)/g)].map(m => m[1]); for (const f of new Set(pide)) if (!fs.existsSync(path.join(dir, f))) mal.push(`falta ${f}`);
   for (const f of F.filter(f => /^js\//.test(f))) if (!ix.includes(f)) mal.push(`${f} no está en index.html`); else if (!sw.includes(f)) mal.push(`${f} no está en sw.js: no funcionaría sin internet`);

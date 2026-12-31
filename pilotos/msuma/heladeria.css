@@ -1,0 +1,20 @@
+/* sin el árbol ni el canasto del fondo: parecían sostener al osito */
+#app:has(.hel) #bg .cosa{visibility:hidden!important} /* nunca display:none: ahí viven los colores Gel */
+/* La heladería: el cliente y su pedido a un lado, y el mesón al otro (de pie, uno sobre otro) */
+.helt{position:absolute;left:0;right:0;top:-1.5cqh;height:min(9cqh,62px);pointer-events:none;overflow:visible}.helt svg{width:100%;height:100%;display:block}
+#app.stage .stepbody:has(.hel){position:relative}
+.hel{padding-top:min(9cqh,60px);box-sizing:border-box}
+.helc{flex:none;display:flex;align-items:flex-end;justify-content:center;gap:3cqw}
+#app.stage .stepbody .helo{width:auto;height:min(29cqh,52cqw);flex:none;overflow:visible}.helo.feliz{animation:helsalta .7s ease-in-out 2}@keyframes helsalta{40%{transform:translateY(-7%)}}
+.help{display:flex;flex-direction:column;align-items:center;gap:1.6cqh}
+.helb{position:relative;background:#fff;border-radius:26px;padding:.12em .55em;font-weight:800;color:var(--ink);white-space:nowrap;line-height:1.35;font-size:clamp(26px,min(7cqh,8.6cqw),64px);box-shadow:0 6px 0 #c7c9f0}
+.helb::before{content:"";position:absolute;left:-15px;top:52%;border:10px solid transparent;border-right:18px solid #fff;border-left:0}
+.hel>.ensd{flex:1 1 0}
+.helfin .helos{display:flex;justify-content:center;gap:3cqw}#app.stage .stepbody .helfin svg{width:min(26cqw,38cqh);height:auto}
+@container (max-aspect-ratio:95/100){.hel .ensd{flex:0 1 auto}}
+@container (min-aspect-ratio:13/10){
+  .hel.ens:not(.ensq){flex-direction:row;align-items:center;gap:1cqw}.hel>.helc{flex-direction:column-reverse;align-items:center;width:27cqw;gap:3cqh}.hel>.ensd{height:100%}
+  #app.stage .stepbody .helo{height:min(44cqh,30cqw)}.helb{font-size:clamp(22px,min(10cqh,3.9cqw),62px)}.helb::before{left:50%;margin-left:-10px;top:100%;border:10px solid transparent;border-top:16px solid #fff;border-bottom:0}
+}
+@container (min-aspect-ratio:13/10) and (max-height:300px){.hel>.helc{flex-direction:row;width:40cqw}.helb{font-size:clamp(20px,min(13cqh,3.6cqw),40px)}.helb::before{left:-15px;margin:0;top:40%;border:9px solid transparent;border-right:16px solid #fff;border-left:0}#app.stage .stepbody .helo{height:58cqh}}
+@media (prefers-reduced-motion:reduce){.helo.feliz{animation:none}}

@@ -1,0 +1,35 @@
+/* Lecciones que se mueven (piloto del 31-12): el dibujo llena lo que queda y la ecuación va en una sola línea */
+.ens{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;min-height:0;gap:2cqh}
+#app.stage .stepbody>.ens{margin:0}
+.ensd{flex:1 1 0;min-height:0;min-width:0;position:relative}
+#app.stage .stepbody .ensd svg.tk.rp{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;overflow:visible;touch-action:none;-webkit-user-select:none;user-select:none}
+.ensp{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqh;min-height:19cqh}
+#app.stage .stepbody .pec{display:inline-flex;align-items:baseline;gap:.26em;white-space:nowrap;font-size:clamp(28px,min(9cqh,8.4cqw),76px);line-height:1.25;padding:.04em .5em}
+#app.stage .stepbody .pec[hidden]{display:flex;visibility:hidden}
+.en-t{display:inline-block}.en-t.en-op,.en-v.en-op{color:var(--ink2)}.pec u{display:inline-block;width:.95em;height:.9em;border:3px dashed #9db0d8;border-radius:12px;vertical-align:-.1em;text-decoration:none}
+.pec.nace{animation:pop .5s}
+.en-v{position:fixed;left:0;top:0;z-index:60;pointer-events:none;font-weight:800;line-height:1.25;white-space:nowrap;color:var(--ink)}.en-v.mv{color:#c2500c}.en-v.mn{color:#0f776b}
+.ensb{min-height:46px;display:flex;align-items:center;justify-content:center}
+.nb{white-space:nowrap}
+/* el visto, en la esquina: en respuestas chicas tapaba el número */
+.ensq .opt.right::after{right:-16px;top:-20px;width:34px;height:34px;font-size:23px;line-height:34px}
+#app.stage .stepbody :is(.ensv,.enslisto,.enshel){font-size:clamp(17px,min(4.6cqh,4.6cqw),30px);padding:.35em 1.1em;min-height:46px}
+/* reparto */
+.rpi{transition:transform .62s cubic-bezier(.35,1.2,.5,1);pointer-events:none}.rpi.mano{transition:none;filter:drop-shadow(0 8px 6px rgba(43,45,110,.35))}.rpi.mano .rpii{transform:scale(1.22)}.rpii{transform-box:fill-box;transform-origin:center}.rpo{transform-box:fill-box;transform-origin:center}
+.rpq{fill:#ffe9cf;stroke:#f0a050;stroke-width:4;opacity:0;transition:opacity .35s}.on>.rpq{opacity:.9}.sobre>.rpq{opacity:.75}.act>.rpq{opacity:.35}
+.rph{fill:#fff;fill-opacity:.75;stroke:#e8730f;stroke-width:3;stroke-dasharray:7 5}
+.rpv,.rpnn{opacity:0}.on>.rpv,.num>.rpnn{opacity:1;animation:rpsale .45s}@keyframes rpsale{from{opacity:0}}
+.rpmas rect{fill:#fff;fill-opacity:.7;stroke:#7a5ce0;stroke-width:4;stroke-dasharray:11 8}.rpmas,.rpmen{cursor:pointer}
+/* preguntas */
+.ensq>.q{flex:none;margin:0}.ensq>.opts{flex:none;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;gap:3cqw;margin:0;padding-bottom:1cqh}
+#app.stage .stepbody .ensq .opt{font-size:clamp(19px,min(6cqh,5.2cqw),46px);min-width:0;padding:.35em .8em;white-space:nowrap;min-height:48px}#app.stage .stepbody .ensq .q{font-size:clamp(20px,min(6cqh,6cqw),46px);line-height:1.1}
+/* PC y celular acostado: el dibujo a un lado y lo que se lee o responde al otro; no todo al centro (dueño, 31-12) */
+/* de pie sobra alto: el dibujo y la ecuación quedan juntos, sin un vacío entre los dos */
+@container (max-aspect-ratio:95/100){.ens .ensd{flex:0 1 auto;width:100%;aspect-ratio:var(--vw,5)/var(--vh,4)}.ens{gap:3.5cqh}.ensp{min-height:0}}
+@container (min-aspect-ratio:43/20){
+  .ens:not(.ensq){flex-direction:row;align-items:center;gap:2cqw}.ens:not(.ensq) .ensd{height:100%}.ens:not(.ensq) .ensp{width:34cqw;min-height:0}
+  #app.stage .stepbody .ens:not(.ensq) .pec{font-size:clamp(22px,min(16cqh,3.7cqw),72px)}
+  .ensq{display:grid;grid-template:"q q" auto "d o" minmax(0,1fr)/minmax(0,1fr) auto;column-gap:3cqw}.ensq>.q{grid-area:q;text-align:center}.ensq>.ensd{grid-area:d;height:100%}.ensq>.opts{grid-area:o;flex-direction:column;justify-content:center;padding-right:2cqw;gap:3cqh}
+  #app.stage .stepbody .ensq .opt{font-size:clamp(19px,min(10cqh,4cqw),50px)}
+}
+@media (prefers-reduced-motion:reduce){.rpi,.rpq{transition:none}.on>.rpv,.num>.rpnn,.pec.nace{animation:none}}

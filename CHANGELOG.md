@@ -6,6 +6,13 @@ Lo que ven los apoderados dentro de la app está en `js/novedades.js` (*Novedade
 Formato de versión **X.Y.Z**: X = cambio grande (nueva materia o rediseño) · Y = capítulo o función nueva · Z = ajustes y arreglos.
 La versión de los archivos (`?v=` en `index.html` y `VERSION` en `sw.js`) es un número interno aparte.
 
+## 3.18.2 — 2026-12-31
+- **Pilotos, solo en pruebas:** la etiqueta «🧪 ✏️» tiene un botón «Pilotos» para probar lecciones nuevas sin instalar otra app. No cambian el progreso, y la lección de hoy sigue en su isla.
+- **Primer piloto, «Sumas que se repiten»:** Poli lo hace, lo hacen juntos y el niño lo hace solo, arrastrando o tocando. La suma se transforma en «veces» y en multiplicación en un solo bloque, y se puede ver otra vez.
+- **Segundo piloto, «La heladería»:** se arma el pedido de cada cliente. Lo que costó en la lección va primero y vuelve al final.
+- **Motor de ayuda** en los pilotos: pista al primer error, Poli lo enseña al segundo y después viene una parecida.
+- **Orden:** todo está en `pilotos/` y `js/pruebas-pilotos.js`; `a-produccion.js` lo quita y se detiene si queda algo. Control nuevo: `piloto.js`.
+
 ## 3.18.1 — 2026-12-31 (archivos v112)
 - **El progreso no se pierde:** si lo guardado se daña, la app vuelve a la última copia buena y lo dice en el Rincón de adultos; con dos pestañas abiertas se junta lo que ganó cada una. Además pide al navegador que no borre lo guardado.
 - **La respuesta correcta ya no se adivina por su lugar:** en las preguntas con números era casi siempre la del medio (en la regla, siempre). Ahora cae por igual, y `preguntas.js` lo revisa.

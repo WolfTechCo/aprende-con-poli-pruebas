@@ -60,6 +60,7 @@ node voz.js                             # lo que la voz leería mal + reglas de 
 - `partida.js [capítulo]`: juega un capítulo de punta a punta (por defecto el 5): la lección de inicio, **la lección de cada isla**
   y sus juegos, y el Gran Desafío. Sabe hacer todos los pasos propios (tocar cubitos, dígitos, días, meses, regla y pesas; armar
   patrones y números; buscar en la tabla). Cada isla va en su pestaña, todas a la vez (≈ 1 min). En los capítulos 1 y 2 también construye, pinta y encuentra. **`partida.js todos`** juega los 6 capítulos y resume uno por línea. Dice `false` en lo que no se pudo terminar y deja la captura `capturas/partida-pegada-*.jpg`.
+- `piloto.js <msuma|heladeria> [tamaños|voz]`: juega un piloto entero, arrastrando y tocando, y comprueba que la ayuda salga cuando corresponde, que vuelva lo que costó y que el progreso no cambie. Con `voz`, mira el ritmo con una voz de mentira lenta y otra rápida. Correrlo al tocar algo de `pilotos/`.
 - `repaso.js [alto|capturas|temas]`: todo lo del Repaso: si algo se pasa en celulares bajos, capturas para mirarlo y elegir temas.
 - `siguiente.js`: comprueba cuándo aparece «Siguiente», con una voz de mentira.
 - `colores.js`: avisa si la misma cosa sale de un color en el dibujo de la pregunta y de otro en la tarjeta de respuesta (≈ 10 s).

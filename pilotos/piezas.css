@@ -1,0 +1,29 @@
+/* Base de los temas (piloto del 30-12-2026). Colores con nombre: un tema nunca escribe un color directo, usa estos.
+   Si hace falta uno nuevo, se agrega aquí con su nombre y sirve para todos. */
+:root{
+  --t-tinta:#2b2d6e;--t-tinta2:#5a5f94;--t-papel:#fff;--t-borde:#c7c9f0;
+  --t-a:#7a5ce0;--t-a-osc:#4f36a8;--t-a-suave:#e9e0ff;      /* primera parte (lila), {2|…} */
+  --t-b:#e8730f;--t-b-osc:#a84f05;--t-b-suave:#ffe9cf;      /* segunda parte (naranja), {1|…} */
+  --t-bien:#22a35c;--t-bien-suave:#dff7e8;                  /* solo «correcto» */
+  --t-mira:#ffc233;                                         /* luz de una pista: mira aquí */
+}
+/* un dibujo de tema llena el espacio que le dan, sin pasarse ni de ancho ni de alto (--mw y --H los pone el escenario) */
+#app.stage .stepbody svg.tk{width:min(var(--mw),calc(var(--H)*var(--vw)/var(--vh)));height:auto;max-width:none;max-height:none;overflow:visible}
+#app.stage .stepbody .opt svg.tk{--mw:100%}
+.tkcuenta{font-weight:800;color:var(--t-tinta);white-space:nowrap}.tkcuenta i{font-style:normal;color:var(--t-tinta2)}
+.tk2{color:var(--t-a-osc)}.tk1{color:var(--t-b-osc)}
+#app.stage .stepbody .nshape>.tkcuenta{font-size:clamp(26px,min(6cqh,9cqw),72px);line-height:1.2;background:var(--t-papel);border-radius:20px;padding:.05em .6em;box-shadow:0 5px 0 var(--t-borde)}
+/* de pie sobra alto: el dibujo crece. Acostado, el dibujo va a un lado y el texto al otro */
+@container (orientation:portrait){#app.stage .stepbody>:is(.col,.qwrap.tapq):has(svg.tk){--H:56cqh}#app.stage .stepbody>.qwrap:has(.mstory){--H:42cqh}}
+@container (orientation:landscape){
+  #app.stage .stepbody>.col:has(>svg.tk:not(.ancho)):not(:has(>.btn)){display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:clamp(24px,6cqw,90px);--mw:50cqw;--H:78cqh}
+  #app.stage .stepbody>.col:has(>svg.ancho){--mw:80cqw;--H:58cqh}
+  #app.stage .stepbody>.qwrap.tapq:has(svg.tk){--mw:88cqw;--H:66cqh}
+  #app.stage .stepbody>.qwrap:has(svg.tk+.mstory){--H:54cqh}
+}
+@container (orientation:landscape){#app.stage .stepbody .nshape>.tkcuenta{font-size:clamp(24px,min(12cqh,5cqw),70px)}}
+/* pista que se ve: lo que hay que mirar late dos veces */
+.tkluz{animation:tkluz .7s ease-in-out 3;transform-box:fill-box;transform-origin:center}
+@keyframes tkluz{50%{transform:scale(1.18);filter:drop-shadow(0 0 5px var(--t-mira))}}
+.tkh{animation:tkh 1.6s ease-in-out infinite}@keyframes tkh{50%{stroke-opacity:.35}}
+@media (prefers-reduced-motion:reduce){.tkluz,.tkh{animation:none}}
