@@ -103,9 +103,16 @@ const seqHtml = (vals, { miss = [], hops = null } = {}) => `<div class="seq">${v
   `${i && hops ? `<span class="hop" style="animation-delay:${i * .35}s"><em>${hops === '?' ? '?' : stepTxt(v - vals[i - 1])}</em>${hopSvg}</span>` : ''}<span class="stone ${miss.includes(i) ? 'miss' : ''}">${miss.includes(i) ? '?' : v}</span>`).join('')}</div>`;
 
 /* ---------- opciones ---------- */
+/* dos respuestas equivocadas para un número (30-12). Antes salían casi siempre una menor y una mayor, así que la correcta era la del medio y se
+   adivinaba sin mirar. Ahora cae por igual como la menor, la del medio o la mayor. cands: errores que un niño sí cometería, van primero;
+   cerca: números vecinos, solo si faltan. Lo revisa docs/pruebas-pantallas/preguntas.js */
+function equivocadas(right, cands, cerca, min, max) {
+  const L = [...new Set([...shuffle(cands), ...cerca])].filter(v => Number.isInteger(v) && v !== right && v >= min && v <= max), bajo = L.filter(v => v < right), alto = L.filter(v => v > right);
+  const sirve = [0, 1, 2].filter(r => bajo.length >= r && alto.length >= 2 - r); if (!sirve.length) return L.slice(0, 2);
+  const r = pick(sirve, 1)[0]; return [...bajo.slice(0, r), ...alto.slice(0, 2 - r)];
+}
 function numChoices(right, cands, say, hint) {
-  const w = [];
-  for (const v of [...shuffle(cands), right + 10, right - 10, right + 100, right + 1]) if (v !== right && v >= 0 && v <= 1000 && !w.includes(v) && w.length < 2) w.push(v);
+  const w = equivocadas(right, cands, [right + 10, right - 10, right + 100, right + 1, right - 1, right - 100], 0, 1000);
   return shuffle([right, ...w]).map(v => ({ html: v, ok: v === right, say, hint }));
 }
 /* preguntas ya vistas en esta sesión: cada vez que entre, los ejercicios son distintos */

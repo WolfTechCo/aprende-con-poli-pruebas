@@ -87,7 +87,7 @@ function towerSvg(vals, hole = -1, tail = false) {
   return `<svg viewBox="0 0 ${n * W + 6} ${H}" class="towers" style="--n:${n};--ar:${(H / (n * W + 6)).toFixed(3)}">${MG.KIT.DEFS}${svg.join('')}</svg>`;
 }
 const smallChoices = (right, say, hint) => {
-  const w = pick([right + 1, right - 1, right + 2, right - 2].filter(v => v > 0 && v !== right), 2);
+  const w = equivocadas(right, [right + 1, right - 1, right + 2, right - 2], [], 1, 1000);
   return shuffle([right, ...w]).map(v => ({ html: v, ok: v === right, say, hint }));
 };
 function growQ(type) {

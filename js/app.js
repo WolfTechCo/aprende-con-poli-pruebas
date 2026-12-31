@@ -37,10 +37,25 @@ function migrate(s) { s.ver ||= 0; for (const m of MIGRATIONS) if (s.ver === m.d
 const MAXPROFILES = 6;
 let root = { profiles: {}, order: [], cur: null };
 const newPid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+/* lee lo guardado. Si el texto no se entiende, avisa con un error: nunca lo toma como «no hay nadie» */
+const leerRoot = t => {
+  const raw = JSON.parse(t || '{}'), obj = x => x && typeof x === 'object' && !Array.isArray(x);
+  if (obj(raw) && obj(raw.profiles) && Array.isArray(raw.order)) return { profiles: raw.profiles, order: raw.order.filter(id => obj(raw.profiles[id])), cur: raw.cur };
+  if (obj(raw) && (raw.name || raw.prog)) { const id = newPid(); return { profiles: { [id]: raw }, order: [id], cur: id }; } // progreso de antes de los perfiles
+  if (obj(raw) && !Object.keys(raw).length) return { profiles: {}, order: [], cur: null };
+  throw new Error('guardado ilegible');
+};
+/* guardado dañado (informe externo, 28-12): antes se reemplazaba por uno vacío y se perdían todos los jugadores. Ahora se usa la copia de la
+   última vez que abrió bien, y el texto dañado queda aparte, por si hay que recuperarlo a mano. El Rincón de adultos lo cuenta en «Respaldo» */
+const COPIA = KEY + '-copia', ROTO = KEY + '-roto';
+let visto = null; // el texto guardado que esta pestaña leyó o escribió por última vez
 try {
-  const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
-  if (raw && raw.profiles && Array.isArray(raw.order)) root = { profiles: raw.profiles, order: raw.order.filter(id => raw.profiles[id]), cur: raw.cur };
-  else if (raw && (raw.name || raw.prog)) { const id = newPid(); root = { profiles: { [id]: raw }, order: [id], cur: id }; } // progreso de antes de los perfiles
+  visto = localStorage.getItem(KEY);
+  try { root = leerRoot(visto); if (root.order.length) localStorage.setItem(COPIA, visto); }
+  catch (e) {
+    let ok = false; try { root = leerRoot(localStorage.getItem(COPIA)); ok = root.order.length > 0; } catch (e2) { }
+    localStorage.setItem(ROTO, JSON.stringify({ t: Date.now(), ok, texto: visto })); visto = null;
+  }
 } catch (e) { }
 function loadProfile(id) {
   const raw = root.profiles[id] || {}, s = Object.assign(NEWSAVE(), raw);
@@ -53,7 +68,40 @@ let save = root.cur ? loadProfile(root.cur) : NEWSAVE();
 /* g: 'a' niña · 'o' niño (vacío: aún no se pregunta). gx('campeona', 'campeón') elige la palabra según el perfil */
 const gx = (a, o) => save.g === 'o' ? o : a;
 let demoMode = false; // recorrido con mapa de muestra: no se guarda nada
-const persist = () => { if (demoMode) return; if (root.cur) root.profiles[root.cur] = save; try { localStorage.setItem(KEY, JSON.stringify({ ver: 2, ...root })); } catch (e) { } };
+/* dos pestañas abiertas (informe externo, 28-12): cada una guardaba todo y borraba lo que ganó la otra. Ahora, antes de guardar, se mira si la otra
+   guardó algo y se juntan: lo que cambió en una sola queda tal cual, y si las dos avanzaron con el mismo jugador, se suma lo ganado */
+const SUYO = ['name', 'g', 'fx', 'voice', 'ch', 'acc', 'repasoOff']; // gustos: manda la pestaña que se está usando
+function juntar(a, b, k = '') {
+  if (b === undefined || b === null || SUYO.includes(k) && a !== undefined) return a;
+  if (a === undefined || a === null) return b;
+  if (Array.isArray(a) && Array.isArray(b)) return [...new Set([...a, ...b])].sort();
+  if (typeof a === 'object' && typeof b === 'object') {
+    if (k === 'today' && a.d !== b.d) return a.d > b.d ? a : b;
+    if ('n' in a && 'n' in b) return b.n > a.n ? b : a; // respuestas de un tema o de hoy: la cuenta más larga, sin mezclarlas
+    return Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map(x => [x, juntar(a[x], b[x], x)]));
+  }
+  return typeof a === 'boolean' ? a || b : typeof a === 'number' && typeof b === 'number' ? Math.max(a, b) : a;
+}
+function ponerAlDia() {
+  const t = localStorage.getItem(KEY); if (t === visto || t === null) return false;
+  let otra, antes; try { otra = leerRoot(t); } catch (e) { return false; } try { antes = leerRoot(visto).profiles; } catch (e) { antes = {}; }
+  const j = x => JSON.stringify(x), P = {}, mios = root.profiles;
+  for (const id of new Set([...otra.order, ...root.order])) {
+    const a = mios[id], b = otra.profiles[id], v = antes[id];
+    if (a && b) P[id] = j(b) === j(v) ? a : j(a) === j(v) ? b : juntar(a, b);
+    else if ((a || b) && !v) P[id] = a || b; // se agregó en una de las dos; si estaba en «antes», alguien la borró a propósito
+  }
+  root = { profiles: P, order: [...new Set([...otra.order, ...root.order])].filter(id => P[id]), cur: P[root.cur] ? root.cur : null };
+  if (root.cur) save = root.profiles[root.cur] = loadProfile(root.cur);
+  visto = t; return true;
+}
+const persist = () => { if (demoMode) return; if (root.cur) root.profiles[root.cur] = save; try { ponerAlDia(); visto = JSON.stringify({ ver: 2, ...root }); localStorage.setItem(KEY, visto); } catch (e) { } };
+/* la otra pestaña guardó: esta se pone al día al tiro. El mapa y la portada se dibujan de nuevo; un juego sigue sin cortarse */
+addEventListener('storage', e => {
+  if (e.key !== KEY || demoMode) return;
+  let c = false; try { c = ponerAlDia(); } catch (x) { } if (!c) return;
+  if (!root.cur && !['welcome', 'adultos', 'news'].includes(cur.name)) go('welcome'); else if (['welcome', 'map', 'premios'].includes(cur.name) && !tourOn) render();
+});
 persist();
 function switchProfile(id) { persist(); root.cur = id; save = loadProfile(id); persist(); }
 function addProfile(name, g) { const id = newPid(); root.profiles[id] = { ...NEWSAVE(), name, g }; root.order.push(id); switchProfile(id); }
@@ -61,6 +109,7 @@ function deleteProfile(id) {
   delete root.profiles[id]; root.order = root.order.filter(x => x !== id);
   if (root.cur === id) { root.cur = root.order[0] || null; save = root.cur ? loadProfile(root.cur) : NEWSAVE(); }
   persist();
+  try { localStorage.removeItem(ROTO); root.order.length ? localStorage.setItem(COPIA, visto) : localStorage.removeItem(COPIA); } catch (e) { } // borrar es borrar: tampoco queda en la copia
 }
 const profileStars = id => { const keep = save; save = id === root.cur ? save : loadProfile(id); const n = totalStars(); save = keep; return n; };
 const prog = id => (save.prog[id] ||= {});

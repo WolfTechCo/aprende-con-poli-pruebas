@@ -303,8 +303,7 @@ const durF = min => durW(min).replace(/^1 hora/, 'una hora'); // dentro de una f
 const tOpts = (right, wrongs, say, hint) => shuffle([right, ...pick([...new Set(wrongs)].filter(w => w !== right), 2)]).map(v => ({ html: v, ok: v === right, say, hint }));
 /* opciones de número (de 1 a 100) */
 function nOpts(right, cands, say, hint, max = 100) {
-  const w = [];
-  for (const v of [...shuffle(cands), right + 1, right - 1, right + 2, right - 2]) if (v !== right && v > 0 && v <= max && !w.includes(v) && w.length < 2) w.push(v);
+  const w = equivocadas(right, cands, [right + 1, right - 1, right + 2, right - 2], 1, max);
   return shuffle([right, ...w]).map(v => ({ html: v, ok: v === right, say, hint }));
 }
 /* pistas que se ven y respuestas que aparecen en el dibujo (dueño, 30-11): iluminar una columna del calendario, cambiar el
@@ -426,8 +425,8 @@ function relojQ(type) {
       opts: shuffle([[hh, m2, M.ap], [hh, m2, other], [h2, m2, M.ap]]).map(([a, b, c]) => ({ html: dt(a, b, c), ok: a === hh && c === M.ap, say: `¡Sí! ${cap(horaW(hh, m2))} ${w} es ${hora(hh, m2)} ${M.ap}.`, hint: `${cap(w)} es ${M.ap}. Fíjate también en la hora.` })) };
   }
   // datos: 1 día = 24 horas, 1 hora = 60 minutos, media hora = 30 minutos
-  const F = pick([['¿Cuántas horas tiene un día?', 24, [12, 30, 60], 'Un día completo, de noche a noche, tiene 24 horas.'], ['¿Cuántos minutos tiene una hora?', 60, [30, 24, 100], 'Una hora tiene 60 minutos.'], ['¿Cuántos minutos son media hora?', 30, [60, 15, 50], 'Media hora es la mitad de 60, o sea 30 minutos.']], 1)[0];
-  return { prompt: F[0], shape: shp(MD.clock(h, mi, { col })), opts: shuffle([F[1], ...pick(F[2], 2)]).map(v => ({ html: v, ok: v === F[1], say: `¡Sí! ${F[3]}`, hint: F[3] })) };
+  const F = pick([['¿Cuántas horas tiene un día?', 24, [12, 10, 30, 60], 'Un día completo, de noche a noche, tiene 24 horas.'], ['¿Cuántos minutos tiene una hora?', 60, [30, 24, 100, 120], 'Una hora tiene 60 minutos.'], ['¿Cuántos minutos son media hora?', 30, [60, 15, 20, 50], 'Media hora es la mitad de 60, o sea 30 minutos.']], 1)[0];
+  return { prompt: F[0], shape: shp(MD.clock(h, mi, { col })), opts: shuffle([F[1], ...equivocadas(F[1], F[2], [], 1, 999)]).map(v => ({ html: v, ok: v === F[1], say: `¡Sí! ${F[3]}`, hint: F[3] })) };
 }
 
 /* reloj de agujas (libro de Astoreca, p224-235): leer, elegir el reloj y poner las agujas */
@@ -527,9 +526,9 @@ function cintaQ(type, P = cintasNuevas()) {
   if (type === 'larga') return { prompt: '¿Qué cinta es más larga?', voice: 'Hay dos cintas para un regalo. ¿Cuál es más larga?', cls: 'txt', shape: shp(MD.cintas(a, b)),
     opts: [a, b].map(c => ({ html: `La <b style="color:${CINTA[c[1]][1]}">${nm(c)}</b>`, ok: c === L, say: `¡Sí! La ${nm(L)} mide ${L[0]} centímetros y la ${nm(S)}, ${S[0]}.`, hint: 'Las dos parten en el cero. Mira cuál llega más lejos.' })) };
   if (type === 'mas') return { prompt: `¿Cuánto más mide la ${nm(L)}?`, voice: `¿Cuánto más mide la ${nm(L)} que la ${nm(S)}? Mira el pedacito que sobra.`, cls: 'txt', shape: shp(MD.cintas(a, b, { sobra: '¿?' })),
-    opts: nOpts(d, [s, L[0], d + 1], `¡Sí! ${L[0]} menos ${S[0]} es ${d}: mide ${d} centímetros más.`, `Cuenta del ${S[0]} al ${L[0]}: es lo que sobra.`, 20).map(cms), reveal: swapSvg('svg.cin2', MD.cintas(a, b, { sobra: `${d} cm` })) };
+    opts: nOpts(d, [s, L[0], d + 1, d - 1], `¡Sí! ${L[0]} menos ${S[0]} es ${d}: mide ${d} centímetros más.`, `Cuenta del ${S[0]} al ${L[0]}: es lo que sobra.`, 20).map(cms), reveal: swapSvg('svg.cin2', MD.cintas(a, b, { sobra: `${d} cm` })) };
   return { prompt: '¿Cuánto miden juntas?', voice: `Unimos las dos cintas: una de ${a[0]} centímetros y otra de ${b[0]}. ¿Cuánto miden juntas?`, cls: 'txt', shape: shp(MD.cintas(a, b, { junta: true }), `${a[0]} cm y ${b[0]} cm`),
-    opts: nOpts(s, [d, s - 1, s + 1], `¡Sí! ${a[0]} más ${b[0]} es ${s}: juntas miden ${s} centímetros.`, `Suma ${a[0]} más ${b[0]}, o mira dónde termina la última cinta.`, 20).map(cms) };
+    opts: nOpts(s, [d, s - 1, s + 1, s + 2], `¡Sí! ${a[0]} más ${b[0]} es ${s}: juntas miden ${s} centímetros.`, `Suma ${a[0]} más ${b[0]}, o mira dónde termina la última cinta.`, 20).map(cms) };
 }
 
 const mlab = (svg, txt) => `<div class="mlab">${svg}<span class="mcap">${txt}</span></div>`;

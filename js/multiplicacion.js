@@ -299,8 +299,7 @@ const capOf = txt => `<span class="mcap">${txt}</span>`;
 
 /* ---------- opciones ---------- */
 function mOpts(right, cands, say, hint) {
-  const w = [];
-  for (const v of [...shuffle(cands), right + 1, right - 1, right + 2, right + 3]) if (v !== right && v > 0 && v <= 100 && !w.includes(v) && w.length < 2) w.push(v);
+  const w = equivocadas(right, cands, [right + 1, right - 1, right + 2, right - 2, right + 3], 1, 100);
   return shuffle([right, ...w]).map(v => ({ html: v, ok: v === right, say, hint }));
 }
 const prodOpts = (g, n, say, hint) => mOpts(g * n, [g * n + n, g * n - n, g + n, g * n + g, g * n - g], say, hint);

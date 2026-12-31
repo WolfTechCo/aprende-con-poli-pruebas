@@ -1,10 +1,12 @@
 const { chromium } = require('./navegador');
+/* preguntas donde el lugar de la correcta lo manda el contenido, revisadas a mano. «node preguntas.js lugar» muestra menor/medio/mayor de todas */
+const NO_ADIVINA = ['ca_dias']; // los días de un mes: 28, 30 o 31
 (async () => {
   await require('./servidor')(); // enciende solo el servidor local si no está andando
   const b = await chromium.launch(), p = await b.newPage(); const errs = [];
   p.on('pageerror', e => errs.push(e.message));
   await p.goto('http://127.0.0.1:8766/'); await p.waitForTimeout(500);
-  const r = await p.evaluate(() => {
+  const r = await p.evaluate(NO_ADIVINA => {
     const keys = Object.keys(N_TOPIC).filter(k => /^m[s2e5]_|^p[cf]_|^vtoca$|^(ca|fe|re|ti|ob|cm|pk|pn|pe)_/.test(k)), out = {};
     const twoOk = new Set(['re_ampm', 'cm_um', 'cm_metro', 'ob_comp', 'pn_crece', 'pe_mira', 'pe_kg', 'pe_estima', 'cm_aprox', 'cm_clar']); // preguntas de 2 opciones (AM o PM, cm o m, más o menos de 1 metro, cuál de los dos)
     const txt = h => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -31,8 +33,15 @@ const { chromium } = require('./navegador');
       }
       out[k] = bad ? `${bad} malas, ej: ${ex}` : 'ok';
     }
+    /* la correcta no se adivina por su lugar (30-12): si las respuestas son números, tiene que ser la menor, la del medio o la mayor más o menos por igual */
+    const FIJA = new Set(NO_ADIVINA), num = h => { if (/<svg/.test(h)) return NaN; const m = txt(h).match(/^\$?(\d+)( ?(cm|m|kg))?$/); return m ? +m[1] : NaN; }, sesgo = [], lista = [];
+    for (const k of Object.keys(N_TOPIC)) { const r = [0, 0, 0]; let n = 0;
+      for (let i = 0; i < 1500; i++) { const q = NQ[k] && NQ[k](); if (!q || q.opts.length !== 3 || q.tap && !q.opts[0].say) break; const v = q.opts.map(o => num(o.html)); if (v.some(isNaN)) continue; const b = num(q.opts.find(o => o.ok).html); r[v.filter(x => x < b).length]++; n++; }
+      if (n < 200) continue; const p = r.map(x => Math.round(100 * x / n)); lista.push(`${k} ${p.join('/')}`); if (Math.max(...p) > 60 && !FIJA.has(k)) sesgo.push(`${k}: menor ${p[0]} %, medio ${p[1]} %, mayor ${p[2]} %`); }
+    out['se adivina por el lugar'] = sesgo.length ? sesgo.join(' · ') : 'ok'; window.__lista = lista;
     return out;
-  });
+  }, NO_ADIVINA);
+  if (process.argv.includes('lugar')) console.log((await p.evaluate(() => window.__lista)).join('\n'));
   console.log(JSON.stringify(r, null, 1)); console.log('errores', errs);
   await b.close();
 })();

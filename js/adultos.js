@@ -103,7 +103,8 @@ const SECBODY = {
   backup: () => { let undo = null; try { undo = JSON.parse(localStorage.getItem(UNDO_KEY) || 'null'); } catch (e) { }
     const L = lastLoad, li = (t, a) => a.length ? `<li>${t}: <b>${aEsc(a.join(', '))}</b></li>` : '';
     const share = canShareFile(new File(['{}'], 'r.txt', { type: 'text/plain' })), ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/i.test(navigator.userAgent);
-    return `<h3>Respaldo del progreso</h3><p>Sirve para pasar el progreso de todos los jugadores a otro aparato, o para tener una copia por si se borran los datos del navegador.</p>
+    let roto = null; try { roto = JSON.parse(localStorage.getItem(ROTO) || 'null'); } catch (e) { }
+    return `<h3>Respaldo del progreso</h3>${roto ? `<p class="mwarn">${roto.ok ? `El ${aEsc(new Date(roto.t).toLocaleDateString('es-CL'))} lo guardado no se pudo leer, y la app volvió a la última copia buena. Puede faltar lo último que se jugó.` : `El ${aEsc(new Date(roto.t).toLocaleDateString('es-CL'))} lo guardado no se pudo leer. Si tienes un respaldo, cárgalo aquí.`}</p>` : ''}<p>Sirve para pasar el progreso de todos los jugadores a otro aparato, o para tener una copia por si se borran los datos del navegador.</p>
     <div class="bkgrid">
     <div class="bkbox"><h4>1 · Guardar respaldo</h4>
       <p>Crea un archivo con el progreso de todos los jugadores de este aparato.</p>

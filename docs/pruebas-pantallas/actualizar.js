@@ -4,10 +4,38 @@
    - estrellas, stickers, medallas y rango iguales o mayores que antes (nada se pierde);
    - las islas que no conocía salen con «¡Nuevo!» y el Gran Desafío ya jugado sigue abierto con sus estrellas;
    - un jugador nuevo no ve marcas «¡Nuevo!» dentro del mapa;
-   - el respaldo (exportar e importar) conserva save.isles y save.chalN.
+   - el respaldo (exportar e importar) conserva save.isles y save.chalN;
+   - un guardado cortado se recupera de la copia, y dos pestañas abiertas no se borran el avance.
    Correr antes de publicar cualquier versión que agregue, renombre, una o elimine islas (ver «Publicar una versión» en CLAUDE.md).
    Si se renombra o une una isla, agregar su nombre antiguo en ANTES con el paso de MIGRATIONS ya escrito. */
 const { chromium } = require('./navegador');
+/* guardado dañado y dos pestañas abiertas (30-12): lo ganado no se pierde */
+const guardado = async (b, URL, di) => {
+  const listo = p => p.evaluate(() => { for (const k of ['poli-recorrido-visto', 'poli-recorrido-ajustes-visto']) localStorage.setItem(k, '99'); localStorage.setItem('poli-novedades-visto', '9.9.9'); });
+  const c = await b.newContext(), p = await c.newPage(); await p.goto(URL); await listo(p); await p.reload(); await p.waitForTimeout(300);
+  await p.evaluate(() => { addProfile('Ana', 'a'); addProfile('Luis', 'o'); switchProfile(root.order[0]); prog('tri').lesson = true; persist(); }); await p.reload(); await p.waitForTimeout(300);
+  /* 1. el texto queda cortado a la mitad */
+  await p.evaluate(() => { const t = localStorage.getItem(KEY); localStorage.setItem(KEY, t.slice(0, t.length / 2 | 0)); }); await p.reload(); await p.waitForTimeout(300);
+  const r = await p.evaluate(() => ({ n: root.order.length, tri: !!root.profiles[root.order[0]]?.prog.tri?.lesson, roto: JSON.parse(localStorage.getItem(ROTO) || '{}'), bien: !!leerRoot(localStorage.getItem(KEY)).order.length }));
+  di(r.n === 2 && r.tri && r.bien, 'guardado cortado: vuelven los 2 jugadores con su avance'); di(r.roto.ok && r.roto.texto.length > 20, 'guardado cortado: el texto dañado queda aparte');
+  /* 2. dañado y sin copia: no inventa jugadores, pero no pierde el texto */
+  await p.evaluate(() => { localStorage.removeItem(COPIA); localStorage.setItem(KEY, '[1,2'); }); await p.reload(); await p.waitForTimeout(300);
+  di(await p.evaluate(() => root.order.length === 0 && JSON.parse(localStorage.getItem(ROTO)).texto === '[1,2'), 'sin copia: parte vacío y guarda aparte lo dañado');
+  /* 3. dos pestañas con el mismo jugador; sin avisos entre ellas (la otra dormida) y con avisos */
+  for (const dormida of [true, false]) {
+    await p.evaluate(() => { localStorage.clear(); }); await listo(p); await p.reload(); await p.waitForTimeout(200);
+    await p.evaluate(() => { addProfile('Ana', 'a'); addProfile('Luis', 'o'); switchProfile(root.order[0]); });
+    const q = await c.newPage(); if (dormida) await q.addInitScript(() => addEventListener('storage', e => e.stopImmediatePropagation(), true));
+    await q.goto(URL); await q.waitForTimeout(300);
+    await p.evaluate(() => { award('lesson', 'tri'); award('build', 'tri'); }); await q.waitForTimeout(150);
+    await q.evaluate(() => { award('lesson', 'sq'); }); await p.waitForTimeout(150);
+    await p.evaluate(() => { deleteProfile(root.order[1]); }); await q.waitForTimeout(150); await q.evaluate(() => { award('hunt', 'sq'); }); await p.waitForTimeout(150);
+    await p.evaluate(() => { award('hunt', 'tri'); });
+    const s = await p.evaluate(() => { const g = leerRoot(localStorage.getItem(KEY)), x = g.profiles[g.order[0]].prog; return { n: g.order.length, x: [x.tri?.lesson, x.tri?.build, x.tri?.hunt, x.sq?.lesson, x.sq?.hunt].map(Boolean), copia: (localStorage.getItem(COPIA) || '').includes('Luis') }; });
+    di(s.x.every(Boolean), `dos pestañas${dormida ? ', una dormida' : ''}: queda lo que ganó cada una ${JSON.stringify(s.x)}`); di(s.n === 1 && !s.copia, `dos pestañas${dormida ? ', una dormida' : ''}: el jugador borrado no vuelve`); await q.close();
+  }
+  await c.close();
+};
 (async () => {
   await require('./servidor')(); // enciende solo el servidor local si no está andando
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 820, height: 1180 } }), out = [], err = [];
@@ -47,6 +75,7 @@ const { chromium } = require('./navegador');
     return res;
   });
   out.push('Jugador antiguo · antes: ' + JSON.stringify(r.antiguo.antes) + ' · después: ' + JSON.stringify(r.antiguo.despues));
+  await guardado(b, 'http://127.0.0.1:8766/', (c, t) => { if (!c) r.fallas.push(t); });
   if (err.length) r.fallas.push(...err.map(e => 'error de la app: ' + e));
   out.push(r.fallas.length ? 'NO PASA:\n- ' + r.fallas.join('\n- ') : 'PASA: nada se pierde, lo nuevo se ve y el respaldo lo conserva.');
   console.log(out.join('\n')); await b.close();
