@@ -16,6 +16,7 @@ Se hace después de `todo.js` y antes de mostrarle algo al dueño. Cada punto sa
 - [ ] ¿El botón que sigue **se ve entero**, o lo tapa una barra fija? («Enviar mi opinión» quedaba detrás)
 - [ ] Si aparece una pregunta nueva al responder, ¿se nota que está más abajo? (la edad)
 - [ ] ¿Se probó como persona nueva: **respondiendo poco**, subiendo, bajando y volviendo después de enviar? ¿Y en la versión publicada, con un celular de verdad?
+- [ ] En celular, ¿**deslizar la página con el dedo sobre algo** que se gira o se presiona cambia algo sin querer? (el texto de ayuda desaparecía al pasar)
 
 ## Un dibujo (grande, en silueta y a 48 px: `lamina-dibujos.js mirar <grupo>`)
 - [ ] ¿Se reconoce al tiro? ¿**Se parece al objeto real**? Buscar uno de verdad si hay duda.
