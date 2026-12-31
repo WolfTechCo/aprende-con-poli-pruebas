@@ -2348,3 +2348,5 @@ button.cartel:active{transform:scale(.97);background:#ffffffd9}@media (hover:hov
 .node.final.current .isv{filter:none} /* con los rayos girando, el resplandor obligaría a repintar todo en cada cuadro */
 /* pantalla final acostada: «4 de 5 a la primera» quedaba suelto, bajo la estrella o a la derecha (30-12) */
 @media (orientation:landscape) and (min-height:501px){#app.stage .stepbody>.finx:has(>.star-big)>.star-big{grid-area:1/1/5/2}#app.stage .stepbody>.finx>.fpri{grid-area:3/2;justify-self:start}#app.stage .stepbody>.finx>.fbs{grid-area:4/2}}
+/* lo mismo en celular acostado: el % va junto al camino y la palabra ocupa toda la línea (31-12) */
+@media (orientation:landscape) and (max-height:500px){.avwrap .tcard:has(.tp) .road{grid-column:1}.avwrap .tcard .tp{grid-area:2/2;font-size:15px}.avwrap .tcard small{grid-column:1/-1}}

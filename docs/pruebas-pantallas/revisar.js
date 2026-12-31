@@ -69,7 +69,7 @@ const recortes = () => {
   });
   // letras fuera de su tarjeta o encima de otras («Mi avance» en tablet acostada, 30-12: el % tapaba la palabra y nadie lo veía)
   document.querySelectorAll('.tcard,.fb,.card,.prize').forEach(c => { if (!vis(c)) return; const R = c.getBoundingClientRect(), T = [];
-    const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { if (!/[\p{L}\d]/u.test(n.data) || !vis(n.parentElement) || n.parentElement.closest('.temo,.trep,svg')) continue; const g = document.createRange(); g.selectNodeContents(n); for (const r of g.getClientRects()) if (r.width > 2) T.push([r, n.data.trim().slice(0, 18), n]); }
+    const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { if (!/[\p{L}\d]/u.test(n.data) || !vis(n.parentElement) || n.parentElement.closest('.temo,.trep,svg')) continue; const e = n.parentElement, pts = getComputedStyle(e); if (pts.textOverflow === 'ellipsis' && pts.overflowX !== 'visible') { const q = e.getBoundingClientRect(); if (q.width > 2) T.push([q, n.data.trim().slice(0, 18), n]); continue; } /* nombre acortado con «…»: cuenta lo que se ve */ const g = document.createRange(); g.selectNodeContents(n); for (const r of g.getClientRects()) if (r.width > 2) T.push([r, n.data.trim().slice(0, 18), n]); }
     for (const [r, t] of T) if (Math.max(R.left - r.left, r.right - R.right, R.top - r.top, r.bottom - R.bottom) > 3) { out.push(`letras fuera de la tarjeta: ${t}`); break; }
     for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const [a, ta, na] = T[i], [b, tb, nb] = T[j]; if (na === nb) continue; const x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (x > 3 && y > Math.min(a.height, b.height) * .4) { out.push(`letras encimadas: ${ta} y ${tb}`); return; } } });
   // dibujos que se salen de la pantalla por los lados (la caja de la pregunta los recorta y no se ven enteros: torres de 30-11)
@@ -183,7 +183,7 @@ function juzgar(dn, name, m, antes) {
 }
 
 /* lámina: todas las capturas de un tamaño en una sola imagen */
-async function lamina(browser, dn, names) {
+async function lamina(browser, dn, names) { if (process.env.POLI_NAV === 'webkit') return; /* más alta de lo que Safari sabe fotografiar: las capturas sueltas quedan igual */
   const [w, h] = DEV[dn], cols = w > h ? 4 : 6, tw = w > h ? 420 : 240, th = Math.round(tw * h / w);
   const imgs = names.map(n => `<figure><img src="data:image/jpeg;base64,${fs.readFileSync(path.join(OUT, dn, n + '.jpg')).toString('base64')}"><figcaption>${n}</figcaption></figure>`).join('');
   const page = await browser.newPage({ viewport: { width: cols * (tw + 8) + 8, height: 600 } });
