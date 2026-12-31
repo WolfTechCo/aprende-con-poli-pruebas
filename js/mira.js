@@ -64,7 +64,7 @@ function miraAqui(body, parts, { done, estilo = MIRA_ESTILO, soloUna = false } =
       box.classList.add('got'); bub.classList.add('got'); it.el.classList.remove('mira-el'); it.el.classList.add('mira-ok');
       sfx.ok(); it.el.removeEventListener('click', tap);
       /* ok: lo que dice Poli al tocar; lo que sigue espera a que termine (así no se corta) */
-      if (it.ok) { poli.cheer(it.ok); afterSay(() => next(), body); } else setTimeout(() => { if (body.isConnected) next(); }, 550); };
+      if (it.ok) { poli.cheer(it.ok); afterSay(() => next(), body); } else setTimeout(() => { if (body.isConnected) next(); }, 900); };
     box.onclick = tap; it.el.addEventListener('click', tap);
   };
   /* la primera instrucción va en la primera parte (el paso de la lección no dice nada propio): se parte de inmediato */

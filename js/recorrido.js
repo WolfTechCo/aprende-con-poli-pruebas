@@ -16,12 +16,16 @@ let tourOn = false;
 /* el recorrido del mapa todavía no se ve: parte medio segundo después de abrir el mapa, y nada debe hablar ni saltar encima */
 const tourPend = () => tourSeen(TOURKEY) < TOURVER;
 
+/* la varita, dibujada: como emoji salía un cuadrado vacío en Windows 10 (X10) */
+const varitaSvg = () => { const { DEFS, P, R, gel } = MG.KIT, est = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 6.4 : 14; return `${(27 + r * Math.cos(a)).toFixed(1)} ${(19 + r * Math.sin(a)).toFixed(1)}`; }).join('L');
+  return `<svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true">${DEFS}<g transform="rotate(-135 24 24)">${gel(R(21, -4, 6, 27, 3), 'lila', 1.6)}</g><g transform="rotate(12 27 19)">${gel(P(`M${est}Z`), 'vainilla', 1.8)}</g></svg>`; };
+
 /* motor: steps = [{ target: () => elemento | null, say, adult? }] */
 function runTour(steps, onEnd) {
   tourOn = true; $('#app').classList.add('touring'); setMenu(false);
   const ov = document.createElement('div');
   ov.className = 'tour';
-  ov.innerHTML = `<div class="thole"></div><button class="twand" aria-label="Toca la varita"><span class="tw">🪄</span><small>¡Toca!</small></button>
+  ov.innerHTML = `<div class="thole"></div><button class="twand" aria-label="Toca la varita"><span class="tw">${varitaSvg()}</span><small>¡Toca!</small></button>
     <div class="tadult" hidden></div><div class="ttop"><span class="tcount"></span><button class="tskip">Saltar</button></div>`;
   $('#app').appendChild(ov);
   const hole = $('.thole', ov), wand = $('.twand', ov), adult = $('.tadult', ov);

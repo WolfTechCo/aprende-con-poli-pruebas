@@ -546,9 +546,12 @@ function view3D(cv, id, { interactive = false, painted = null, blank = false, hl
       if (seen) badge(x + 16 * dpr, y - 16 * dpr, num, '#e09a00');
     });
   }
-  (function loop() {
+  /* por tiempo y no por cuadro (30-12): en una pantalla de más de 60 Hz giraba más rápido */
+  let antes = 0;
+  (function loop(ya = performance.now()) {
     if (!cv.isConnected) return;
-    if (!drag && ++idle > 90) yaw += .009;
+    const k = Math.min(3, (ya - (antes || ya)) / (1000 / 60)); antes = ya;
+    if (!drag && (idle += k) > 90) yaw += .009 * k;
     draw(); requestAnimationFrame(loop);
   })();
   return { visibleGroups: () => new Set(faces.map(F => F.g)) };
@@ -711,8 +714,8 @@ function afterSay(fn, node) {
     if (node && !node.isConnected) { gone = true; removeEventListener('pointerdown', skip, true); return; }
     const t = Date.now() - t0;
     if (voiceOn() && talking()) quietSince = 0; else quietSince ||= Date.now();
-    // con voz: espera a que termine + 0,3 s; sin voz: el tiempo de leer el mensaje
-    const done = voiceOn() && t > 500 ? quietSince && Date.now() - quietSince > 300 && t > 900 : t > read;
+    // con voz: espera a que termine + 0,7 s, para alcanzar a mirar lo que quedó (era 0,3; dueño, 30-12); sin voz: el tiempo de leer el mensaje
+    const done = voiceOn() && t > 500 ? quietSince && Date.now() - quietSince > 700 && t > 1200 : t > read;
     if (done || t > 15000) go2(); else setTimeout(tick, 120);
   };
   setTimeout(tick, 300);
@@ -738,16 +741,18 @@ function confetti(count = 110) {
     x: innerWidth / 2 + (Math.random() - .5) * 240, y: innerHeight * .62, vx: (Math.random() - .5) * 15, vy: -Math.random() * 17 - 6,
     r: Math.random() * 6, vr: (Math.random() - .5) * .3, s: 8 + Math.random() * 12, n: 3 + (Math.random() * 6 | 0), c: COLORS[Math.random() * 6 | 0]
   }));
-  let f = 0;
-  (function tick() {
+  /* avanza según el tiempo que pasó y no por cuadro (dueño, 30-12: «es muy rápida»): duraba 2,3 s a 60 Hz y medio segundo a 300 Hz */
+  let f = 0, antes = 0;
+  (function tick(ya = performance.now()) {
+    const k = Math.min(3, (ya - (antes || ya)) / (1000 / 60)); antes = ya; f += k;
     cx.clearRect(0, 0, cv.width, cv.height);
     parts.forEach(p => {
-      p.vy += .45; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += p.vr;
+      p.vy += .45 * k; p.x += p.vx * k; p.y += p.vy * k; p.vx *= .99 ** k; p.r += p.vr * k;
       cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.beginPath();
       for (let i = 0; i < p.n; i++) { const a = i / p.n * Math.PI * 2; cx.lineTo(Math.cos(a) * p.s, Math.sin(a) * p.s); }
       cx.closePath(); cx.fill(); cx.restore();
     });
-    if (++f < 140) requestAnimationFrame(tick); else cx.clearRect(0, 0, cv.width, cv.height);
+    if (f < 140) requestAnimationFrame(tick); else cx.clearRect(0, 0, cv.width, cv.height);
   })();
 }
 
@@ -1148,7 +1153,10 @@ function runSteps(steps, onFinish, accent) {
        último y en una lección ya hecha queda como siempre. Guarda su lugar (visibility), así nada se mueve al aparecer */
     const act = $('#action'), tk = ++stepTk; act.classList.remove('espera', 'llega');
     if (t && !s.gate && !last && !hecha && !passed.has(at) && hayVoz()) { act.classList.add('espera');
-      esperaPoli(() => { if (tk !== stepTk || !body.isConnected) return; passed.add(at); act.classList.remove('espera'); act.classList.add('llega'); }); }
+      const llega = () => { if (tk !== stepTk || !body.isConnected || !act.classList.contains('espera')) return; passed.add(at); act.classList.remove('espera'); act.classList.add('llega'); }, t0 = Date.now();
+      esperaPoli(llega);
+      /* tocar la pantalla lo muestra antes, igual que en los juegos (dueño, 30-12: con una voz lenta la espera daba «sensación de eternidad») */
+      el.addEventListener('pointerdown', () => { if (Date.now() - t0 > 350) llega(); }); }
   };
   const next = () => { if (i < steps.length - 1) { i++; show(); } else onFinish(); };
   show();
@@ -1759,6 +1767,8 @@ const boot = () => {
      ya quedan guardados); con dos o más, la portada para que cada niño toque su tarjeta */
   if (root.order.length === 1 && root.cur && save.g) cur = { name: 'map' };
   initBg(); updateVoiceIcon(); render();
+  /* pide al navegador que no borre lo guardado si falta espacio (X12). Solo si ya hay jugadores; Firefox no, porque ahí sale una pregunta que un niño no entiende */
+  if (root.order.length && !/firefox/i.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => { });
   // modo sin internet y actualizarse sola (js/actualiza.js; solo cuando la app está publicada, no al abrir el archivo directo)
   if (typeof actIniciar === 'function') actIniciar();
   else if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => { });

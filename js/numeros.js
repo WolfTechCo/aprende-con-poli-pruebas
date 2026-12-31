@@ -327,7 +327,8 @@ const progressBar = (n, i, res = []) => `<div class="progress">${Array.from({ le
    F: isla · sub: el mensaje · res: aciertos a la primera · otra: jugar otra vez · prac: practicar lo que costó (solo si hubo errores).
    Un botón grande con lo que más conviene y dos chicos; sin errores, el grande es volver a la isla */
 const ICO_FIN = {
-  prac: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fff"/><circle cx="20" cy="20" r="14" fill="none" stroke="#ff4d64" stroke-width="4.6"/><circle cx="20" cy="20" r="6.4" fill="none" stroke="#ff4d64" stroke-width="4"/><circle cx="20" cy="20" r="2" fill="#ff4d64"/></svg>',
+  /* un lápiz en los morados del botón (dueño, 30-12: la diana roja «desentona con el morado de ese botón») */
+  prac: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff"/><g transform="rotate(45 20 20)" stroke="#4f36a8" stroke-width="2" stroke-linejoin="round"><path d="M15 11h10v15l-5 7l-5 -7Z" fill="#e9e0ff"/><path d="M15 11h10v15h-10Z" fill="#a98cff"/><path d="M15 7.500a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2V11H15Z" fill="#ff9ccb"/><path d="M18.600 31L20 33L21.400 31Z" fill="#4f36a8"/><path d="M18.400 13.500v10" stroke="#fff" stroke-linecap="round" opacity=".85"/></g></svg>',
   otra: '<svg viewBox="0 0 40 40"><path d="M31 13A14 14 0 1 0 34 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M34 5v11H23z" fill="currentColor"/></svg>',
 };
 function finJuego({ F, tit = '¡Juego completo!', sub, res = [], otra, prac }) {

@@ -20,7 +20,7 @@ const MUESTRA = process.argv.includes('muestra'), SOLO_PREG = process.argv.inclu
   const abrir = async () => {
   const p = await (await b.newContext({ viewport: { width: 820, height: 1180 } })).newPage();
   p.on('pageerror', e => errs.push(e.message));
-  await p.goto('http://127.0.0.1:8766/');
+  await p.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`);
   await p.evaluate(() => { localStorage.clear(); for (const [k, v] of [['poli-recorrido-visto', '99'], ['poli-recorrido-ajustes-visto', '99'], ['poli-novedades-visto', '9.9.9']]) localStorage.setItem(k, v); });
   await p.reload(); await p.waitForTimeout(400);
   // reglas (se definen una vez en la página)

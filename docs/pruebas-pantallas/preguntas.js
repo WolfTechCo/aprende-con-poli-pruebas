@@ -5,7 +5,7 @@ const NO_ADIVINA = ['ca_dias']; // los días de un mes: 28, 30 o 31
   await require('./servidor')(); // enciende solo el servidor local si no está andando
   const b = await chromium.launch(), p = await b.newPage(); const errs = [];
   p.on('pageerror', e => errs.push(e.message));
-  await p.goto('http://127.0.0.1:8766/'); await p.waitForTimeout(500);
+  await p.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`); await p.waitForTimeout(500);
   const r = await p.evaluate(NO_ADIVINA => {
     const keys = Object.keys(N_TOPIC).filter(k => /^m[s2e5]_|^p[cf]_|^vtoca$|^(ca|fe|re|ti|ob|cm|pk|pn|pe)_/.test(k)), out = {};
     const twoOk = new Set(['re_ampm', 'cm_um', 'cm_metro', 'ob_comp', 'pn_crece', 'pe_mira', 'pe_kg', 'pe_estima', 'cm_aprox', 'cm_clar']); // preguntas de 2 opciones (AM o PM, cm o m, más o menos de 1 metro, cuál de los dos)

@@ -6,7 +6,7 @@
    En Windows se usa «python»: ahí «python3» suele ser solo el acceso directo de Microsoft Store y no enciende nada.
    Además, con varias herramientas a la vez Windows rechaza las conexiones que no caben en la fila (5 por defecto; Linux las reintenta): allá la fila es de 256. */
 const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
-const PUERTO = 8766, RAIZ = path.join(__dirname, '..', '..');
+const PUERTO = +process.env.POLI_PUERTO || 8766, RAIZ = path.join(__dirname, '..', '..');
 const ORDEN = process.platform === 'win32'
   ? ['python', ['-c', `import http.server as h; h.ThreadingHTTPServer.request_queue_size = 256; h.ThreadingHTTPServer(('127.0.0.1', ${PUERTO}), h.SimpleHTTPRequestHandler).serve_forever()`]]
   : ['python3', ['-m', 'http.server', String(PUERTO), '--bind', '127.0.0.1']];

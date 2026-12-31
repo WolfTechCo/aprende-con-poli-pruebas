@@ -52,6 +52,8 @@ svg{display:block}
   #btnBack:hover::after,#bMenu:hover::after{left:0;transform:none}
   #replay{position:relative;transition:transform .12s}
   #replay:hover{transform:scale(1.12);background:#e4dcff}
+  /* el globo recorta lo que se sale, y tapaba este rótulo (dueño, 30-12) */
+  #bubble:has(#replay:hover){overflow:visible}#bubble:has(#replay:hover)::before{display:none}
   #replay:hover::after{content:attr(aria-label);position:absolute;bottom:calc(100% + 10px);right:0;background:var(--ink);color:#fff;font:700 13px/1.2 var(--font);
     padding:5px 11px;border-radius:99px;white-space:nowrap;pointer-events:none;z-index:60;box-shadow:0 6px 14px rgba(43,45,110,.3)}
 }
@@ -326,7 +328,7 @@ svg.big.draw polygon{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s 
 .opt:active{transform:translateY(6px)}
 .opt.right{border-color:var(--good);background:#e6fff5;animation:pop .45s}
 .opt.right::after{content:"✓";position:absolute;right:-10px;top:-14px;width:42px;height:42px;border-radius:50%;background:var(--good);color:#fff;font-size:28px;line-height:42px;box-shadow:0 4px 0 var(--good-d)}
-.opt.wrong{border-color:var(--bad);animation:shake .5s;opacity:.55}
+.opt.wrong{border-color:var(--bad);animation:shake .8s;opacity:.55}
 .progress{display:flex;gap:8px;justify-content:center;padding:2px 0 8px}
 .progress i{width:clamp(22px,4vw,44px);height:14px;border-radius:99px;background:#ffffff99;box-shadow:inset 0 -3px 0 rgba(43,45,110,.1)}
 .progress i.now{background:var(--gold)}
@@ -1449,6 +1451,10 @@ svg.mg:not(.arr){width:calc(var(--vw) * var(--u, .8px));height:auto;max-width:10
   #app.stage .stepbody>.qwrap>.nshape{grid-area:s}
   #app.stage .stepbody>.qwrap>.opts{grid-area:o;flex-wrap:nowrap}
   #app.stage .stepbody>.qwrap:has(>.nshape)>.opts{flex-direction:column;gap:2.6cqh;align-items:stretch}
+  /* figura o cuerpo suelto con respuestas de texto («¿Cómo se llama esta figura?»): dibujo a un lado y respuestas en columna al otro. En fila, tres nombres largos no cabían en tablet acostada (N12, 28-12) */
+  #app.stage .stepbody>.qwrap:has(>.qshape,>.qc3):has(.opt.txt){grid-template-areas:"q q" "s o";grid-template-columns:auto minmax(0,auto);justify-content:center;column-gap:clamp(24px,7cqw,110px);grid-template-rows:auto 1fr}
+  #app.stage .stepbody>.qwrap:has(.opt.txt)>.qshape,#app.stage .stepbody>.qwrap:has(.opt.txt)>.qc3{grid-area:s}
+  #app.stage .stepbody>.qwrap:has(>.qshape,>.qc3)>.opts:has(.opt.txt){flex-direction:column;flex-wrap:nowrap;gap:2.6cqh;align-items:stretch;width:auto}
   #app.stage .qwrap .opt{font-size:clamp(22px,min(12cqh,6cqw),56px);min-width:min(18cqw,40cqh,200px);padding:min(1.6cqh,14px) 2cqw;border-radius:min(3cqw,28px)}
   #app.stage .qwrap .opt.txt{font-size:clamp(18px,min(9cqh,4.4cqw),48px)}
   #app.stage .stepbody .qwrap:not(:has(>.nshape)) .opt svg.mgo{--u:min(calc(27cqw / 260), calc(52cqh / 200))}
@@ -1714,7 +1720,7 @@ svg.fosf{height:clamp(40px,10vh,110px);width:auto}
 /* ---------- ajustes 30-11: responder tocando el dibujo (calendario, lista de meses) y pistas que se ven ---------- */
 .taphint{margin:0;font-weight:800;color:var(--ink2);background:#fff;border-radius:99px;padding:4px 18px;box-shadow:0 4px 0 #c7c9f0;font-size:clamp(15px,min(2.6vw,3vh),26px)}
 svg.cal .cd,svg.mstrip .ms{transition:transform .15s}
-svg.cal .cd.bad,svg.mstrip .ms.bad{animation:tapbad .6s}
+svg.cal .cd.bad,svg.mstrip .ms.bad{animation:tapbad .9s}
 @keyframes tapbad{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
 svg.cal .cd.bad .cbg{fill:#ffd0d8}
 svg.cal .hl .cbg,svg.cal .cw.hl rect{fill:#fff3b0}
@@ -1742,7 +1748,7 @@ svg.mstrip .ms{cursor:pointer}
   #app.stage .stepbody .taphint{font-size:clamp(14px,min(4.4cqh,2.4cqw),26px)}
 }
 @media (orientation:landscape) and (max-height:520px){#app.stage .stepbody .qwrap.tapq .taphint{display:none}}  /* celular acostado: Poli ya lo dice y el calendario necesita el alto */
-svg.clk .scrt.hl{animation:clkhl .5s ease-in-out 4}
+svg.clk .scrt.hl{animation:clkhl .9s ease-in-out 3}
 @keyframes clkhl{50%{fill:#ffe28a}}
 @media (prefers-reduced-motion:reduce){svg.clk .scrt.hl{animation:none;fill:#ffe28a}}
 /* filas largas de fichas (12 a 16): el ancho de cada ficha también depende de cuántas son (--n), para que la fila no se salga por los lados (30-11) */
@@ -2145,6 +2151,17 @@ svg .rseg.mira-ok{fill:rgba(126,214,80,.55)}
   .avwrap .tcard small,.avwrap .tcard small .tw{font-size:clamp(17px,calc(var(--rowH) * .135),26px)}
 }
 @media (orientation:landscape) and (max-height:500px){.avwrap .tcard .tbody>b{grid-column:1/-1}.avwrap .tcard small{grid-column:1}.avwrap .tcard .tp{grid-area:3/2;font-size:17px}.avwrap .tcard small,.avwrap .tcard small .tw{font-size:12.5px}.avwrap .tcard .tbody{row-gap:0;column-gap:4px}}
+/* 7 u 8 temas en 4 columnas (tablet acostada y PC): la tarjeta es angosta, y el % tapaba la palabra o el texto se salía (30-12). El % va junto al camino y la palabra ocupa toda la línea */
+@media (orientation:landscape) and (min-width:641px) and (min-height:501px){
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard{padding:8px 12px;gap:10px}
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard .temo{width:min(4.6vw,60px);height:min(4.6vw,60px);font-size:min(3vw,38px)}
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard .tbody{column-gap:8px}
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard:has(.tp) .road{grid-column:1}
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard .tp{grid-area:2/2;font-size:clamp(18px,1.9vw,26px)!important}
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard small{grid-column:1/-1}
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard .tbody>b{font-size:clamp(17px,1.75vw,28px)}
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard small .tw{font-size:clamp(15px,1.32vw,22px)!important;white-space:normal;line-height:1.1}
+}
 /* modo elegir */
 .sw{flex:none;width:52px;height:30px;border-radius:99px;background:#a9adcf;position:relative;transition:background .2s}.sw i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(43,45,110,.4);transition:left .2s}
 [aria-checked=true] .sw{background:#1f9d6d}[aria-checked=true] .sw i{left:25px}
@@ -2213,7 +2230,7 @@ svg .rseg.mira-ok{fill:rgba(126,214,80,.55)}
 .nt{cursor:pointer}.btnal{cursor:pointer;transition:transform .09s}svg.ana.riing .btnal{animation:apreta .5s ease-out}svg.ana.riing .camp{animation:campana .5s linear;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes apreta{0%,100%{transform:none}20%,60%{transform:translateY(6px)}}
 @keyframes campana{0%,100%{transform:none}15%,45%,75%{transform:rotate(-9deg)}30%,60%,90%{transform:rotate(9deg)}}
-svg.ana .agh.hl,svg.ana .agm.hl{animation:hlpulse .5s 3}
+svg.ana .agh.hl,svg.ana .agm.hl{animation:hlpulse .9s 3}
 @container (orientation:portrait){#app.stage .stepbody .qwrap .opts:has(.opt.rana){flex-direction:column;align-items:center;gap:1.6cqh}}
 @container (orientation:landscape){
   #app.stage .stepbody svg.ana:not(.mgo){--H:84cqh;--mw:42cqw}
@@ -2329,3 +2346,5 @@ button.cartel:active{transform:scale(.97);background:#ffffffd9}@media (hover:hov
 /* títulos blancos con su borde morado por todos lados: se leen igual aunque pase una nube por detrás (dueño, 25-12) */
 #title,.col h2,.q,.res .big-name{--b:var(--violet-d);text-shadow:0 0 1px var(--b),-1.5px -1.5px 0 var(--b),1.5px -1.5px 0 var(--b),-1.5px 1.5px 0 var(--b),1.5px 1.5px 0 var(--b),0 -2px 0 var(--b),-2px 0 0 var(--b),2px 0 0 var(--b),0 4px 0 var(--b),0 8px 14px rgba(43,45,110,.25)}
 .node.final.current .isv{filter:none} /* con los rayos girando, el resplandor obligaría a repintar todo en cada cuadro */
+/* pantalla final acostada: «4 de 5 a la primera» quedaba suelto, bajo la estrella o a la derecha (30-12) */
+@media (orientation:landscape) and (min-height:501px){#app.stage .stepbody>.finx:has(>.star-big)>.star-big{grid-area:1/1/5/2}#app.stage .stepbody>.finx>.fpri{grid-area:3/2;justify-self:start}#app.stage .stepbody>.finx>.fbs{grid-area:4/2}}

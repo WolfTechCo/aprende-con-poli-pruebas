@@ -84,7 +84,7 @@ async function revisarTamano(browser, dn, caps) {
   fs.mkdirSync(dir, { recursive: true });
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: !/^pc/.test(dn), isMobile: NORMAS && !/^pc/.test(dn) }); // (isMobile: con «normas» se comporta como pantalla táctil de verdad)
   const p = await ctx.newPage(); p.on('pageerror', e => errores.push(e.message));
-  await p.goto('http://127.0.0.1:8766/'); await p.evaluate(seed); await p.reload(); await p.waitForTimeout(250);
+  await p.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`); await p.evaluate(seed); await p.reload(); await p.waitForTimeout(250);
   await p.evaluate(fill); await p.reload(); await p.waitForTimeout(300);
   await p.addStyleTag({ content: '*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}#confetti{display:none!important}' });
   if (NORMAS) await p.evaluate(N.axeCodigo());

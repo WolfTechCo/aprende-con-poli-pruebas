@@ -9,7 +9,7 @@ const N = +(process.argv[2] || 5);
   const b = await chromium.launch(), out = []; let malos = 0;
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const p = await ctx.newPage(); p.on('pageerror', e => out.push('ERROR ' + e.message));
-  await p.goto('http://127.0.0.1:8766/');
+  await p.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`);
   await p.evaluate(() => { localStorage.clear(); for (const [k, v] of [['poli-recorrido-visto', '99'], ['poli-recorrido-ajustes-visto', '99'], ['poli-novedades-visto', '9.9.9']]) localStorage.setItem(k, v); });
   await p.reload(); await p.waitForTimeout(300);
   await p.evaluate(() => { addProfile('Ana', 'a'); save.voice = false; persist(); });

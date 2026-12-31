@@ -315,7 +315,7 @@ function armaQ() {
     tap: { sel: '.plt', label: `Cada toque pone ${una}`, g, n, monta: (body, win, miss) => { const v = Array(g).fill(0); let fin = false;
       $$('.plt', body).forEach((b, i) => b.onclick = () => { if (fin) return; if (v[i] >= n) return miss(`Ahí ya hay ${n}. Sigue con ${FEM ? 'otra' : 'otro'} ${th.c1}.`);
         v[i]++; $('svg', b).outerHTML = MG.grp([v[i]], th, { cols: 1 }); $('em', b).textContent = v[i]; sfx.tap(v[i]); speak(String(v[i])); b.classList.toggle('ok', v[i] === n);
-        if (v.every(x => x === n)) { fin = true; setTimeout(() => body.isConnected && win(`¡Sí! ${g} ${th.conts} con ${n} son ${vez(g, n)}: ${exV(g, n)} es ${g * n}.`), 500); } }); } } };
+        if (v.every(x => x === n)) { fin = true; setTimeout(() => body.isConnected && win(`¡Sí! ${g} ${th.conts} con ${n} son ${vez(g, n)}: ${exV(g, n)} es ${g * n}.`), 800); } }); } } };
 }
 /* ---------- preguntas (juegos, Repaso y Gran Desafío) ---------- */
 function msQ(type) {
@@ -474,7 +474,7 @@ function stepTapGroups(b, ctx, g, n, th, done) {
     $$('.bf-it', p).forEach((it, j) => setTimeout(() => it.classList.add('lit'), j * 140)); // sus cosas se iluminan una a una
     $('.plc', p).textContent = k * n; $('.cnt', b).textContent = k * n;
     sfx.tap(k); speak(String(k * n));
-    if (k === g) setTimeout(() => { if (!b.isConnected) return; $('.counter', b).classList.add('full'); sfx.ok(); poli.cheer(done); ctx.unlock(); }, 500);
+    if (k === g) setTimeout(() => { if (!b.isConnected) return; $('.counter', b).classList.add('full'); sfx.ok(); poli.cheer(done); ctx.unlock(); }, 800);
   });
 }
 function lessonIntroMul() {

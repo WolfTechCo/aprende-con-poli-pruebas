@@ -261,7 +261,7 @@ function stepTapPesas(b, ctx, k, n) {
   $$('svg.bal .pesa', b).forEach(p => p.onclick = () => {
     if (p.classList.contains('lit')) return;
     p.classList.add('lit'); c++; $('.cnt', b).textContent = c; sfx.tap(c); speak(String(c));
-    if (c === n) setTimeout(() => { if (!b.isConnected) return; $('.counter', b).classList.add('full'); sfx.ok(); poli.cheer(`¡${n} pesas de 1 kg! ${cap(PE.art(k))} pesa ${n} kilos.`); ctx.unlock(); }, 450);
+    if (c === n) setTimeout(() => { if (!b.isConnected) return; $('.counter', b).classList.add('full'); sfx.ok(); poli.cheer(`¡${n} pesas de 1 kg! ${cap(PE.art(k))} pesa ${n} kilos.`); ctx.unlock(); }, 800);
   });
 }
 NUMLESSON.mpeso = F => {

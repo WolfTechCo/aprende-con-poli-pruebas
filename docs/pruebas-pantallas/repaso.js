@@ -13,7 +13,7 @@ const VECES = +(process.argv[2] || 12), DEV = { bajoH1: [667, 375], bajoH2: [740
   await Promise.all(Object.entries(DEV).map(async ([dn, [w, h]]) => { // los 4 tamaños a la vez
     const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: true })).newPage();
     const err = []; p.on('pageerror', e => err.push(e.message));
-    await p.goto('http://127.0.0.1:8766/');
+    await p.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`);
     await p.evaluate(() => { localStorage.clear(); for (const [k, v] of [['poli-recorrido-visto', '99'], ['poli-recorrido-ajustes-visto', '99'], ['poli-novedades-visto', '9.9.9']]) localStorage.setItem(k, v); });
     await p.reload(); await p.waitForTimeout(300);
     await p.evaluate(() => { addProfile('Ana', 'a'); save.voice = false;
@@ -48,7 +48,7 @@ const TEMAS = ['pcolor', 'mul2', 'mtiempo', 'mcal'];
   const b = await chromium.launch(), figs = [];
   for (const [dn, [w, h]] of Object.entries(DEV)) {
     const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: true })).newPage();
-    await p.goto('http://127.0.0.1:8766/');
+    await p.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`);
     await p.evaluate(() => { localStorage.clear(); for (const [k, v] of [['poli-recorrido-visto', '99'], ['poli-recorrido-ajustes-visto', '99'], ['poli-novedades-visto', '9.9.9']]) localStorage.setItem(k, v); });
     await p.reload(); await p.waitForTimeout(300);
     await p.addStyleTag({ content: '*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}' });
@@ -71,7 +71,7 @@ const TEMAS = ['pcolor', 'mul2', 'mtiempo', 'mcal'];
 })();
 }
 if (MODO === 'temas') {
-(async()=>{await require('./servidor')();const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://127.0.0.1:8766/');
+(async()=>{await require('./servidor')();const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`);
 await p.evaluate(()=>{for(const k of['poli-recorrido-visto','poli-recorrido-ajustes-visto'])localStorage.setItem(k,'99');localStorage.setItem('poli-novedades-visto','9.9.9')});await p.reload();
 await p.evaluate(()=>{addProfile('Ana','a');save.voice=false;for(const C of Object.values(CH)){prog(C.intro).lesson=true;C.figs.forEach(F=>prog(F.id).lesson=true)}persist();go('avance',{ch:6})});await p.waitForTimeout(500);
 await p.click('#bRepSel');await p.waitForTimeout(400);const q=await p.textContent('.aq');const [x,y]=q.match(/\d+/g).map(Number);await p.fill('#ag',String(x*y));await p.click('#ago');await p.waitForTimeout(600);

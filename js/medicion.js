@@ -425,7 +425,7 @@ function relojQ(type) {
       opts: shuffle([[hh, m2, M.ap], [hh, m2, other], [h2, m2, M.ap]]).map(([a, b, c]) => ({ html: dt(a, b, c), ok: a === hh && c === M.ap, say: `¡Sí! ${cap(horaW(hh, m2))} ${w} es ${hora(hh, m2)} ${M.ap}.`, hint: `${cap(w)} es ${M.ap}. Fíjate también en la hora.` })) };
   }
   // datos: 1 día = 24 horas, 1 hora = 60 minutos, media hora = 30 minutos
-  const F = pick([['¿Cuántas horas tiene un día?', 24, [12, 10, 30, 60], 'Un día completo, de noche a noche, tiene 24 horas.'], ['¿Cuántos minutos tiene una hora?', 60, [30, 24, 100, 120], 'Una hora tiene 60 minutos.'], ['¿Cuántos minutos son media hora?', 30, [60, 15, 20, 50], 'Media hora es la mitad de 60, o sea 30 minutos.']], 1)[0];
+  const F = pick([['¿Cuántas horas tiene un día?', 24, [12, 10, 30, 60], 'Un día completo, de noche a noche, tiene 24 horas.'], ['¿Cuántos minutos tiene una hora?', 60, [30, 24, 100, 90], 'Una hora tiene 60 minutos.'], ['¿Cuántos minutos son media hora?', 30, [60, 15, 20, 50], 'Media hora es la mitad de 60, o sea 30 minutos.']], 1)[0];
   return { prompt: F[0], shape: shp(MD.clock(h, mi, { col })), opts: shuffle([F[1], ...equivocadas(F[1], F[2], [], 1, 999)]).map(v => ({ html: v, ok: v === F[1], say: `¡Sí! ${F[3]}`, hint: F[3] })) };
 }
 
@@ -806,7 +806,7 @@ function stepTapUnits(b, ctx, k, n, unit, done) {
     if (+u.dataset.i !== c) { sfx.bad(); poli.oops('Empieza por la punta de la izquierda, uno al lado del otro.'); return; }
     u.classList.remove('off'); u.classList.add('lit'); c++;
     $('.cnt', b).textContent = c; sfx.tap(c); speak(String(c));
-    if (c === n) setTimeout(() => { if (!b.isConnected) return; $('.counter', b).classList.add('full'); sfx.ok(); poli.cheer(done); ctx.unlock(); }, 450);
+    if (c === n) setTimeout(() => { if (!b.isConnected) return; $('.counter', b).classList.add('full'); sfx.ok(); poli.cheer(done); ctx.unlock(); }, 800);
   });
 }
 function lessonIntroMed() {
@@ -834,7 +834,7 @@ function stepTapWeek(b, ctx) {
     if (i > c) { sfx.bad(); poli.oops(`Toca primero el ${DIA[c]}.`); return; }
     c++; $('.cnt', b).textContent = c; sfx.tap(c); speak(cap(DIA[i]));
     $('svg.week', b).outerHTML = MD.week({ tap: true, full, mark: Array.from({ length: c }, (_, k) => k) }); bind();
-    if (c === 7) setTimeout(() => { if (!b.isConnected) return; $('.counter', b).classList.add('full'); sfx.ok(); poli.cheer('¡7 días! Lunes, martes, miércoles, jueves, viernes, sábado y domingo: eso es una semana.'); ctx.unlock(); }, 400);
+    if (c === 7) setTimeout(() => { if (!b.isConnected) return; $('.counter', b).classList.add('full'); sfx.ok(); poli.cheer('¡7 días! Lunes, martes, miércoles, jueves, viernes, sábado y domingo: eso es una semana.'); ctx.unlock(); }, 800);
   });
   bind();
 }
@@ -870,7 +870,7 @@ function stepClock(b, ctx, h, mi, n, { col = 'menta', top = 'boton', done }) {
   let k = 0, [hh, mm] = [h, mi];
   const draw = () => { b.innerHTML = `<div class="col">${MD.clock(hh, mm, { col, top })}<div class="clkrow"><span class="counter"><b class="cnt">${k ? durW(k * 30) : '0 minutos'}</b></span><button class="btn mbtn">+ media hora</button></div></div>`;
     $('.mbtn', b).onclick = () => { if (k >= n) return; k++; [hh, mm] = addMin(h, mi, k * 30); sfx.tap(k); draw(); speak(cap(horaW(hh, mm)));
-      if (k === n) { $('.mbtn', b).disabled = true; setTimeout(() => { if (!b.isConnected) return; $('.counter', b).classList.add('full'); sfx.ok(); poli.cheer(done(hh, mm)); ctx.unlock(); }, 450); } };
+      if (k === n) { $('.mbtn', b).disabled = true; setTimeout(() => { if (!b.isConnected) return; $('.counter', b).classList.add('full'); sfx.ok(); poli.cheer(done(hh, mm)); ctx.unlock(); }, 800); } };
     if (k >= n) $('.mbtn', b).disabled = true; };
   draw();
 }

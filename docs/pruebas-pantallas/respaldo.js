@@ -14,7 +14,7 @@ const check = (c, t) => (c ? ok : bad).push(t);
   const b = await chromium.launch();
   /* 1. la tablet arma el respaldo */
   const t = await b.newPage();
-  await t.goto('http://127.0.0.1:8766/');
+  await t.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`);
   await t.evaluate(() => { localStorage.clear(); for (const [k, v] of [['poli-recorrido-visto', '99'], ['poli-recorrido-ajustes-visto', '99'], ['poli-novedades-visto', '9.9.9']]) localStorage.setItem(k, v); });
   await t.reload(); await t.waitForTimeout(300);
   const json = await t.evaluate(async () => {
@@ -31,7 +31,7 @@ const check = (c, t) => (c ? ok : bad).push(t);
 
   for (const [w, h, dn] of [[390, 844, 'celV'], [820, 1180, 'tabV'], [1366, 768, 'pc']]) {
     const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dn === 'celV' ? 2 : 1 });
-    await p.goto('http://127.0.0.1:8766/');
+    await p.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`);
     await p.evaluate(() => { localStorage.clear(); for (const [k, v] of [['poli-recorrido-visto', '99'], ['poli-recorrido-ajustes-visto', '99'], ['poli-novedades-visto', '9.9.9']]) localStorage.setItem(k, v); });
     await p.reload(); await p.waitForTimeout(300);
     /* 2. el celular: Ana con poco avance y Luis */

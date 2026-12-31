@@ -8,7 +8,7 @@ const { chromium } = require('./navegador');
 (async () => {
   await require('./servidor')();
   const b = await chromium.launch(), p = await b.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto('http://127.0.0.1:8766/'); await p.waitForTimeout(300);
+  await p.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`); await p.waitForTimeout(300);
   const r = await p.evaluate(prueba => {
     const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
     const marca = (k, v, s) => `<g data-cosa="${k}" data-color="${v}">${s}</g>`;

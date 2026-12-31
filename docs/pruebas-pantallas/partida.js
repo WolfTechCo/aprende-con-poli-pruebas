@@ -16,7 +16,7 @@ if (process.argv[2] === 'todos') { const { spawn } = require('child_process'), c
   const abrir = async () => {
   const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })).newPage();
   p.on('pageerror', e => out.push('ERROR ' + e.message));
-  await p.goto('http://127.0.0.1:8766/');
+  await p.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`);
   await p.evaluate(() => { localStorage.clear(); for (const [k, v] of [['poli-recorrido-visto', '4'], ['poli-recorrido-ajustes-visto', '99'], ['poli-novedades-visto', '3.1.0']]) localStorage.setItem(k, v); });
   await p.reload(); await p.waitForTimeout(300);
   // jugador que ya lo tenía todo de los capítulos anteriores (como una familia que actualiza)
@@ -122,10 +122,10 @@ if (process.argv[2] === 'todos') { const { spawn } = require('child_process'), c
   const hechas = await Promise.all([C.intro, ...C.ids].map(unaIsla)), p = p0, { play } = jugar(p0);
   for (const h of hechas) { out.push(...h.li); await p.evaluate(([i, g]) => { Object.assign(prog(i), g); persist(); }, [h.id, h.prog]); }
   { await p.evaluate(n => go('challenge', { ch: n }), N); await p.waitForTimeout(400);
-  await play(await p.evaluate(n => CH[n].chalN || 8, N)); await p.waitForTimeout(900);
+  await play(await p.evaluate(n => (CH[n].chalN || 8) + 4, N)); /* 4 vueltas de más: play termina solo cuando no quedan preguntas */ await p.waitForTimeout(900);
   } out.push(`Gran Desafío ${N} estrellas: ` + await p.evaluate(k => save[k], C.chal));
   out.push('estrellas: ' + await p.evaluate(() => totalStars() + ' de ' + maxStars()) + ' · stickers ' + await p.evaluate(() => stickerCount() + ' de ' + stickerMax()) + ' · rango ' + await p.evaluate(() => rankOf()));
   out.push('respaldo conserva desafío: ' + await p.evaluate(k => restoreFrom({ app: 'aprende-con-poli', perfiles: [JSON.parse(JSON.stringify(save))] })[0][k], C.chal));
   console.log(out.join('\n')); await b.close();
-  process.exitCode = out.some(l => /: false|^ERROR/.test(l)) ? 1 : 0;
+  process.exitCode = out.some(l => /: false|^ERROR|estrellas: undefined/.test(l)) ? 1 : 0;
 })();

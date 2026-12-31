@@ -40,7 +40,7 @@ const guardado = async (b, URL, di) => {
   await require('./servidor')(); // enciende solo el servidor local si no está andando
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 820, height: 1180 } }), out = [], err = [];
   p.on('pageerror', e => err.push(e.message));
-  await p.goto('http://127.0.0.1:8766/');
+  await p.goto(`http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`);
   await p.evaluate(() => { localStorage.clear(); localStorage.setItem('poli-recorrido-visto', '99'); localStorage.setItem('poli-novedades-visto', '9.9.9'); });
   await p.reload();
   const r = await p.evaluate(() => {
@@ -75,7 +75,7 @@ const guardado = async (b, URL, di) => {
     return res;
   });
   out.push('Jugador antiguo · antes: ' + JSON.stringify(r.antiguo.antes) + ' · después: ' + JSON.stringify(r.antiguo.despues));
-  await guardado(b, 'http://127.0.0.1:8766/', (c, t) => { if (!c) r.fallas.push(t); });
+  await guardado(b, `http://127.0.0.1:${process.env.POLI_PUERTO || 8766}/`, (c, t) => { if (!c) r.fallas.push(t); });
   if (err.length) r.fallas.push(...err.map(e => 'error de la app: ' + e));
   out.push(r.fallas.length ? 'NO PASA:\n- ' + r.fallas.join('\n- ') : 'PASA: nada se pierde, lo nuevo se ve y el respaldo lo conserva.');
   console.log(out.join('\n')); await b.close();
