@@ -2154,13 +2154,13 @@ svg .rseg.mira-ok{fill:rgba(126,214,80,.55)}
 /* 7 u 8 temas en 4 columnas (tablet acostada y PC): la tarjeta es angosta, y el % tapaba la palabra o el texto se salía (30-12). El % va junto al camino y la palabra ocupa toda la línea */
 @media (orientation:landscape) and (min-width:641px) and (min-height:501px){
   .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard{padding:8px 12px;gap:10px}
-  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard .temo{width:min(4.6vw,60px);height:min(4.6vw,60px);font-size:min(3vw,38px)}
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard .temo{width:min(5cqw,60px);height:min(5cqw,60px);font-size:min(3.2cqw,38px)}
   .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard .tbody{column-gap:8px}
   .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard:has(.tp) .road{grid-column:1}
-  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard .tp{grid-area:2/2;font-size:clamp(18px,1.9vw,26px)!important}
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard .tp{grid-area:2/2;font-size:clamp(18px,2.1cqw,26px)!important}
   .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard small{grid-column:1/-1}
-  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard .tbody>b{font-size:clamp(17px,1.75vw,28px)}
-  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard small .tw{font-size:clamp(15px,1.32vw,22px)!important;white-space:normal;line-height:1.1}
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard .tbody>b{font-size:clamp(17px,1.95cqw,28px)}
+  .avwrap .tgrid:is([style*="--n:7"],[style*="--n:8"]) .tcard small .tw{font-size:clamp(15px,1.55cqw,22px)!important;white-space:normal;line-height:1.1}
 }
 /* modo elegir */
 .sw{flex:none;width:52px;height:30px;border-radius:99px;background:#a9adcf;position:relative;transition:background .2s}.sw i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(43,45,110,.4);transition:left .2s}

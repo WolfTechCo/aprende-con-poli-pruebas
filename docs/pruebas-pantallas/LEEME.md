@@ -8,6 +8,10 @@ el puerto ya hay uno de otra carpeta (por ejemplo, de la app de pruebas), la her
 `node todo.js` corre a la vez lo del día a día (≈ 2 min) y dice PASA o NO PASA; `node todo.js completo`, todo para cerrar una entrega; `node todo.js cambio`, solo lo que toca
 según los archivos cambiados. En Windows abre menos navegadores a la vez y con prioridad baja, para no poner lento el PC del dueño: el completo demora ≈ 11 min en vez de 6, con las mismas revisiones (medido el 28-12: procesador en 29 % en promedio en vez de 56 %, y al tope el 2 % del tiempo en vez del 16 %). ✅ bien · 👀 mirar · ✋ falla. Una herramienta que se cae cuenta como falla. Lo que no se mide: `docs/revision-a-ojo.md`.
 
+**Variables** (30-12): `POLI_NAV=webkit` corre la misma herramienta con el motor de Safari (`todo.js completo` ya lo hace; no reemplaza un iPhone de verdad) ·
+`POLI_RELOJ=1` adelanta el reloj en las partidas · `POLI_PUERTO=8767` permite revisar otra carpeta a la vez · `POLI_JUNTAS=4` corre más revisiones a la vez.
+`node preguntas.js lugar` muestra cuántas veces la correcta es la menor, la del medio o la mayor; falla si una pasa del 60 %.
+
 ## Publicar
 `publicar.js` publica en pruebas y `a-produccion.js` arma la app de las familias sin nada de pruebas. Paso a paso en `docs/como-publicar.md`.
 

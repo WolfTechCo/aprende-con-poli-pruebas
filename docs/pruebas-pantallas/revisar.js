@@ -13,9 +13,9 @@ const { chromium } = require('./navegador');
 const fs = require('fs'), os = require('os'), path = require('path');
 const { metric } = require('./metrica');
 
-const OUT = path.join(__dirname, 'capturas');
-const DEV = { tabV: [820, 1180], tabH: [1180, 820], celV: [390, 844], celH: [844, 390], bajoV: [360, 640], bajoH1: [667, 375], bajoH2: [740, 360], pc: [1366, 768], celV2: [412, 915], tabV2: [768, 1024], tabV3: [1024, 1366], pcL: [1920, 1080] };
-const MODOS = { rapido: ['tabV', 'celV', 'celH'], completo: ['tabV', 'tabH', 'celV', 'celH', 'bajoV', 'bajoH1', 'bajoH2', 'pc', 'celV2'] };
+const OUT = path.join(__dirname, 'capturas', process.env.POLI_NAV === 'webkit' ? 'safari' : ''); // con el motor de Safari, aparte: puede correr a la vez que la normal
+const DEV = { tabV: [820, 1180], tabH: [1180, 820], celV: [390, 844], celH: [844, 390], bajoV: [360, 640], bajoH1: [667, 375], bajoH2: [740, 360], pc: [1366, 768], celV2: [412, 915], tabV2: [768, 1024], tabV3: [1024, 1366], pcL: [1920, 1080], pc2K: [2560, 1440] };
+const MODOS = { rapido: ['tabV', 'celV', 'celH', 'pc'], completo: ['tabV', 'tabH', 'celV', 'celH', 'bajoV', 'bajoH1', 'bajoH2', 'pc', 'celV2', 'pcL', 'pc2K'] }; // PC: 1366 × 768, 1920 × 1080 (igual a una pantalla 4K al 200 %) y 2560 × 1440 (dueño, 28-12)
 const NORMAS = process.argv.includes('normas'), N = require('./normas'); // «normas»: además revisa contra normas (ver normas.js)
 const [modo = 'rapido', capsArg = '5', tamArg] = process.argv.slice(2).filter(a => a !== 'normas');
 const SIZES = tamArg ? tamArg.split(',') : MODOS[modo] || modo.split(',');
@@ -31,7 +31,8 @@ const fill = () => {
   addProfile('Ana', 'a'); save.voice = false;
   for (const ch of [1, 2, 3, 4, 5]) { const C = CH[ch]; prog(C.intro).lesson = true; C.figs.forEach(F => Object.assign(prog(F.id), { lesson: true, build: true, paint: true, hunt: true, g1: true, g2: true })); }
   Object.assign(save, { challenge: 3, challenge3d: 3, challengeNum: 3, challengePat: 3, challengeMul: 3, ch: 4 });
-  const now = Date.now(); save.stats = { udc: { n: 30, h: '111101111011111', last: now }, valor: { n: 8, h: '10101100', last: now }, poli: { n: 40, h: '11111111110111111111', last: now } };
+  const now = Date.now(); save.stats = { udc: { n: 30, h: '111101111011111', last: now }, valor: { n: 8, h: '10101100', last: now }, poli: { n: 40, h: '11111111110111111111', last: now }, mcal: { n: 30, h: '111101111011111', last: now }, mfecha: { n: 8, h: '10101100', last: now } };
+  prog('intro6').lesson = prog('mcal').lesson = prog('mfecha').lesson = prog('mreloj').lesson = true;
   persist();
 };
 /* cortado o tapado: insignias, pestañas, botones y tarjetas que no se ven enteros */
@@ -66,6 +67,11 @@ const recortes = () => {
       }
     }
   });
+  // letras fuera de su tarjeta o encima de otras («Mi avance» en tablet acostada, 30-12: el % tapaba la palabra y nadie lo veía)
+  document.querySelectorAll('.tcard,.fb,.card,.prize').forEach(c => { if (!vis(c)) return; const R = c.getBoundingClientRect(), T = [];
+    const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { if (!/[\p{L}\d]/u.test(n.data) || !vis(n.parentElement) || n.parentElement.closest('.temo,.trep,svg')) continue; const g = document.createRange(); g.selectNodeContents(n); for (const r of g.getClientRects()) if (r.width > 2) T.push([r, n.data.trim().slice(0, 18), n]); }
+    for (const [r, t] of T) if (Math.max(R.left - r.left, r.right - R.right, R.top - r.top, r.bottom - R.bottom) > 3) { out.push(`letras fuera de la tarjeta: ${t}`); break; }
+    for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const [a, ta, na] = T[i], [b, tb, nb] = T[j]; if (na === nb) continue; const x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (x > 3 && y > Math.min(a.height, b.height) * .4) { out.push(`letras encimadas: ${ta} y ${tb}`); return; } } });
   // dibujos que se salen de la pantalla por los lados (la caja de la pregunta los recorta y no se ven enteros: torres de 30-11)
   document.querySelectorAll('.stepbody svg').forEach(v => {
     if (v.parentElement.closest('svg') || !vis(v)) return; const r = v.getBoundingClientRect(); if (r.width < 4) return;
