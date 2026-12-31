@@ -6,12 +6,12 @@ Lo que ven los apoderados dentro de la app está en `js/novedades.js` (*Novedade
 Formato de versión **X.Y.Z**: X = cambio grande (nueva materia o rediseño) · Y = capítulo o función nueva · Z = ajustes y arreglos.
 La versión de los archivos (`?v=` en `index.html` y `VERSION` en `sw.js`) es un número interno aparte.
 
-## 3.18.1 — 2026-12-30
+## 3.18.1 — 2026-12-31
 - **El progreso no se pierde:** si lo guardado se daña, la app vuelve a la última copia buena y lo dice en el Rincón de adultos; con dos pestañas abiertas se junta lo que ganó cada una. Además pide al navegador que no borre lo guardado.
 - **La respuesta correcta ya no se adivina por su lugar:** en las preguntas con números era casi siempre la del medio (en la regla, siempre). Ahora cae por igual, y `preguntas.js` lo revisa.
 - **Movimiento:** el confeti y los cuerpos 3D van por tiempo, no por cuadro, así que duran lo mismo en cualquier pantalla. Pausas más largas entre una cosa y la siguiente, y movimientos más lentos al equivocarse.
 - **Adelantar a Poli:** en una lección nueva, tocar la pantalla muestra «Siguiente» sin esperar a que termine.
-- **Mi avance** en tablet acostada y PC: el porcentaje ya no tapa las palabras y nada se sale de su tarjeta. Pantalla final ordenada.
+- **Mi avance** en tablet, PC y celular acostado: el porcentaje ya no tapa las palabras y nada se sale de su tarjeta. Pantalla final ordenada.
 - **Dibujos:** un lápiz en «Practicar lo que me costó» y la varita del recorrido, que en Windows 10 salía como un cuadrado vacío. Se ve completo el rótulo «Escuchar otra vez».
 - **«¿Cómo se llama esta figura?»** en tablet acostada: los nombres largos caben (N12).
 - **Herramientas:** tres tamaños de PC, motor de Safari, partidas con el reloj adelantado, letras fuera de su tarjeta o encimadas, y pruebas del guardado dañado y de dos pestañas.

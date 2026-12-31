@@ -2350,3 +2350,6 @@ button.cartel:active{transform:scale(.97);background:#ffffffd9}@media (hover:hov
 @media (orientation:landscape) and (min-height:501px){#app.stage .stepbody>.finx:has(>.star-big)>.star-big{grid-area:1/1/5/2}#app.stage .stepbody>.finx>.fpri{grid-area:3/2;justify-self:start}#app.stage .stepbody>.finx>.fbs{grid-area:4/2}}
 /* lo mismo en celular acostado: el % va junto al camino y la palabra ocupa toda la línea (31-12) */
 @media (orientation:landscape) and (max-height:500px){.avwrap .tcard:has(.tp) .road{grid-column:1}.avwrap .tcard .tp{grid-area:2/2;font-size:15px}.avwrap .tcard small{grid-column:1/-1}}
+/* y en tablet de pie: la misma regla en todos los tamaños (31-12) */
+@media (min-width:641px) and (min-height:501px){.avwrap .tcard:has(.tp) .road{grid-column:1}.avwrap .tcard .tp{grid-area:2/2}.avwrap .tcard small{grid-column:1/-1}}
+@media (max-width:640px) and (max-height:700px) and (orientation:portrait){.elige .tgrid .tcard .tbody>b{font-size:14.5px;line-height:1}.elige .sw{height:20px}.elige .sw i{width:16px;height:16px}}
