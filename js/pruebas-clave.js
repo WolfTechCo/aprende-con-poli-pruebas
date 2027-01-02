@@ -13,5 +13,10 @@
       const real = localStorage.getItem('poligonos-magicos-v1');
       if (real) localStorage.setItem(self.POLI_KEY, real);
     }
+    /* lo ya visto (novedades y recorrido) también va aparte: la app de las familias es más antigua y, al abrirla, borraba lo visto aquí */
+    for (const k of ['poli-novedades-visto', 'poli-recorrido-visto']) {
+      const v = localStorage.getItem(k);
+      if (v && localStorage.getItem('pruebas-' + k) === null) localStorage.setItem('pruebas-' + k, v);
+    }
   } catch (e) { }
 })();

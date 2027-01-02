@@ -67,7 +67,7 @@ const NEWS = [
     ['🔷', 'Capítulos 1 y 2', 'Polígonos y figuras 2D y 3D, con figuras que se pueden girar y pintar.'],
   ] },
 ];
-const NEWSKEY = 'poli-novedades-visto'; // por dispositivo: la ventana aparece una vez, no una por perfil
+const NEWSKEY = (self.POLI_KEY ? 'pruebas-' : '') + 'poli-novedades-visto'; // por dispositivo: la ventana aparece una vez, no una por perfil
 const verNum = v => v.split('.').reduce((a, n) => a * 1000 + +n, 0);
 const fmtDate = d => { const [y, m, dd] = d.split('-').map(Number); return `${dd} de ${['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1]} de ${y}`; };
 const newsItems = items => `<ul class="nlist">${items.map(([e, t, d]) => `<li><span class="ne">${e}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul>`;

@@ -9,7 +9,7 @@
    - El Rincón de adultos no tiene recorrido: es sobrio, sin Poli, y cada sección dice para qué sirve.
    ========================================================= */
 const TOURVER = 4;
-const TOURKEY = 'poli-recorrido-visto';
+const TOURKEY = (self.POLI_KEY ? 'pruebas-' : '') + 'poli-recorrido-visto';
 const tourSeen = key => { try { return +localStorage.getItem(key) || 0; } catch (e) { return 99; } };
 const tourDone = (key, v) => { try { localStorage.setItem(key, v); } catch (e) { } };
 let tourOn = false;

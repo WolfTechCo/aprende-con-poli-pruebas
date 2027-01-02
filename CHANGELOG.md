@@ -6,6 +6,9 @@ Lo que ven los apoderados dentro de la app está en `js/novedades.js` (*Novedade
 Formato de versión **X.Y.Z**: X = cambio grande (nueva materia o rediseño) · Y = capítulo o función nueva · Z = ajustes y arreglos.
 La versión de los archivos (`?v=` en `index.html` y `VERSION` en `sw.js`) es un número interno aparte.
 
+## 3.18.3 — 2027-01-02 (archivos v114)
+- **Novedades, solo en pruebas:** la ventana ya no vuelve a salir. La app de las familias y la de pruebas compartían el dato de «ya lo vi», y al abrir la de las familias se borraba lo visto en pruebas. Ahora cada una guarda el suyo, también el del recorrido. En la app de las familias no cambia nada.
+
 ## 3.18.2 — 2026-12-31 (archivos v113)
 - **Pilotos, solo en pruebas:** la etiqueta «🧪 ✏️» tiene un botón «Pilotos» para probar lecciones nuevas sin instalar otra app. No cambian el progreso, y la lección de hoy sigue en su isla.
 - **Primer piloto, «Sumas que se repiten»:** Poli lo hace, lo hacen juntos y el niño lo hace solo, arrastrando o tocando. La suma se transforma en «veces» y en multiplicación en un solo bloque, y se puede ver otra vez.
